@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Gloire à nos Martyrs — Révision 4AM | CEM Toumi Saci</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for synthesized interactive sound effects (no external audio URLs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Google Fonts: Fredoka (expressive headers matching poster) & Plus Jakarta Sans / Inter (high legibility) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+            serif: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            dzGreen: '#006233',
+            dzRed: '#D21034',
+            parchment: '#F8ECD4',
+            parchmentDark: '#E6CFA5',
+            woodLight: '#C59B6D',
+            woodDark: '#7C4D25',
+          },
+          boxShadow: {
+            'glossy': '0 6px 0 rgba(0,0,0,0.22), 0 10px 20px rgba(0,0,0,0.18)',
+            'card': '0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM STYLES & VISUAL IDENTITY INSPIRED BY "GLOIRE À NOS MARTYRS" POSTER
+       ========================================================================== */
+    :root {
+      --dz-green: #006233;
+      --dz-red: #D21034;
+      --sky-top: #0B5FA5;
+      --sky-mid: #3A9AD9;
+      --sunrise-gold: #F5C26B;
+      --parchment: #FBF1DC;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #0D5C9E 0%, #3E96D1 38%, #E7C88B 78%, #D4A96A 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Wooden Signboard Banner Effect (Poster Title Inspiration) */
+    .wood-plaque {
+      background: linear-gradient(180deg, #DEB887 0%, #C69359 48%, #A8733E 100%);
+      border: 3px solid #6E421B;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(78, 42, 12, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    /* Parchment Scroll Card */
+    .parchment-box {
+      background: linear-gradient(135deg, #FFF8EA 0%, #F4E2BE 100%);
+      border: 2px solid #C8A46B;
+      box-shadow: 0 6px 16px rgba(92, 61, 22, 0.16);
+    }
+
+    /* Glossy 3D Stage Buttons (Inspired by the 5 buttons in the poster) */
+    .stage-pill {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-pill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 44%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .stage-pill:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
+    /* Text outline matching the poster's bold title */
+    .title-gloire {
+      font-family: 'Fredoka', sans-serif;
+      color: #006837;
+      text-shadow:
+        -1.5px -1.5px 0 #FFF8E7,
+         1.5px -1.5px 0 #FFF8E7,
+        -1.5px  1.5px 0 #FFF8E7,
+         1.5px  1.5px 0 #FFF8E7,
+         0px    3px   4px rgba(0, 0, 0, 0.35);
+    }
+
+    .title-martyrs {
+      font-family: 'Fredoka', sans-serif;
+      color: #CE1126;
+      text-shadow:
+        -2px -2px 0 #FFF8E7,
+         2px -2px 0 #FFF8E7,
+        -2px  2px 0 #FFF8E7,
+         2px  2px 0 #FFF8E7,
+         0px  4px  6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Smooth animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom scrollbar for horizontal stage stepper on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-dzGreen selection:text-white">
+
+  <!-- ==========================================================================
+       PERSISTENT TOP HEADER BAR (School, Teacher, Sound Toggle, Revision Sheet)
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md text-white border-b border-amber-400/30 shadow-lg">
+    <div class="max-w-3xl mx-auto px-3 py-2 flex items-center justify-between gap-2">
+      <!-- School & Teacher Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Mini Algerian Emblem SVG -->
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dzGreen via-white to-dzRed p-0.5 flex-shrink-0 shadow">
+          <div class="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
+            <svg viewBox="0 0 36 36" class="w-6 h-6" aria-hidden="true">
+              <path d="M18 4 L12 31 L16 31 L18 14 L20 31 L24 31 Z" fill="#F5C26B"/>
+              <circle cx="18" cy="11" r="3" fill="#D21034"/>
+            </svg>
+          </div>
+        </div>
+        <div class="truncate">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 leading-tight truncate">
+            CEM Toumi Saci • 4AM
+          </div>
+          <div class="text-xs text-slate-200 font-medium truncate">
+            Prof. <span class="font-bold text-white">Fadhel Bachar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions: Fiche Mémoire, Sound Toggle, Home -->
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button onclick="openMemoModal()" title="Rappel de cours & Textes"
+          class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1 transition">
+          <span>📖</span>
+          <span class="hidden sm:inline">Rappel</span>
+        </button>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Activer/Couper le son"
+          class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition" aria-label="Son">
+          🔊
+        </button>
+
+        <button onclick="confirmReturnHome()" title="Accueil"
+          class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition" aria-label="Accueil">
+          🏠
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Quiz Progress Bar (visible only during quiz) -->
+    <div id="quizProgressHeader" class="hidden bg-slate-950/80 px-3 py-2 border-t border-white/10">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span id="stageBadgeText" class="font-bold text-amber-300">Étape 1/5 : Comprendre</span>
+          <div class="flex items-center gap-2">
+            <span id="questionCounterText" class="text-slate-300 font-semibold">Question 1 / 22</span>
+            <span class="px-2 py-0.5 rounded-full bg-dzGreen text-white font-extrabold text-xs shadow">
+              Note : <span id="liveScoreDisplay">0.00</span>/20
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-dzGreen via-amber-400 to-dzRed transition-all duration-500 rounded-full" style="width: 4.5%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APPLICATION CONTAINER
+       ========================================================================== -->
+  <main class="max-w-3xl mx-auto px-3 py-4 pb-16">
+
+    <!-- ========================================================================
+         VIEW 1: WELCOME & STUDENT LOGIN SCREEN
+         ======================================================================== -->
+    <section id="viewHome" class="animate-pop space-y-4">
+
+      <!-- Hero Banner Inspired by the Uploaded Poster -->
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-200/70 bg-gradient-to-b from-[#0E5AA7] via-[#4CA1D8] to-[#E2BA78] p-4 sm:p-6">
+        <!-- Decorative SVG Background (Maqam Echahid, Flag Wave, Dove, Poppies) -->
+        <svg viewBox="0 0 600 220" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Sunburst rays -->
+          <circle cx="300" cy="140" r="140" fill="#FFF3C4" opacity="0.45"/>
+          <!-- Maqam Echahid Silhouette Left -->
+          <g transform="translate(45, 25)" fill="#1E293B" opacity="0.55">
+            <path d="M45 10 C32 65, 22 120, 12 175 L30 175 C36 130, 42 85, 48 45 C54 85, 60 130, 66 175 L84 175 C74 120, 64 65, 51 10 Z"/>
+            <path d="M48 35 L42 175 L54 175 Z" fill="#0F172A"/>
+            <ellipse cx="48" cy="78" rx="9" ry="14" fill="#D21034"/>
+          </g>
+          <!-- Stylized Algerian Flag Ribbon -->
+          <path d="M160 15 Q260 5 340 28 L340 135 Q260 112 160 122 Z" fill="#006233" opacity="0.75"/>
+          <path d="M340 28 Q420 48 500 25 L500 132 Q420 155 340 135 Z" fill="#FFFFFF" opacity="0.8"/>
+          <circle cx="340" cy="82" r="24" fill="#D21034" opacity="0.85"/>
+          <circle cx="347" cy="82" r="19" fill="#FFFFFF" opacity="0.85"/>
+          <polygon points="352,72 355,80 363,80 357,85 359,93 352,88 345,93 347,85 341,80 349,80" fill="#D21034"/>
+          <!-- White Dove Right -->
+          <g transform="translate(495, 25)" fill="#FFFFFF" opacity="0.9">
+            <path d="M10 35 Q30 5 55 18 Q40 28 48 42 Q28 38 10 35 Z"/>
+            <path d="M35 22 Q58 0 75 10 Q55 24 42 28 Z"/>
+          </g>
+        </svg>
+
+        <!-- Top Slogan Pill -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/75 text-amber-200 text-xs font-bold backdrop-blur-sm border border-amber-300/30">
+            🇩🇿 Une Révolution... Un Peuple... Une Algérie Libre !
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dzGreen text-white text-xs font-bold shadow">
+            Année 2026/2027
+          </span>
+        </div>
+
+        <!-- Wooden Plaque Title (Matching the Poster) -->
+        <div class="relative z-10 wood-plaque rounded-2xl px-4 py-3.5 text-center mx-auto max-w-lg animate-float">
+          <!-- Corner Nails -->
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-950/70 absolute top-2 left-2.5"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-950/70 absolute top-2 right-2.5"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-950/70 absolute bottom-2 left-2.5"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-950/70 absolute bottom-2 right-2.5"></span>
+
+          <h1 class="title-gloire text-2xl sm:text-4xl font-extrabold tracking-tight leading-none">
+            Gloire à nos
+          </h1>
+          <div class="title-martyrs text-4xl sm:text-5xl font-extrabold tracking-wide leading-tight -mt-1">
+            Martyrs
+          </div>
+          <div class="mt-2 inline-block parchment-box px-4 py-1 rounded-xl">
+            <p class="text-xs sm:text-sm font-bold italic text-amber-950">
+              « L’Histoire... une mémoire qui nous inspire »
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Iconic Stage Badges Preview (from the Poster) -->
+        <div class="relative z-10 grid grid-cols-5 gap-1.5 sm:gap-2.5 mt-4">
+          <div class="stage-pill rounded-2xl bg-gradient-to-b from-sky-400 to-blue-700 p-2 text-center text-white shadow-glossy border border-sky-200/50">
+            <div class="text-lg sm:text-2xl">📖</div>
+            <div class="text-[10px] sm:text-xs font-extrabold truncate">Comprendre</div>
+            <div class="hidden sm:block text-[9px] text-sky-100">Découvrir le passé</div>
+          </div>
+          <div class="stage-pill rounded-2xl bg-gradient-to-b from-amber-400 to-orange-600 p-2 text-center text-white shadow-glossy border border-amber-200/50">
+            <div class="text-lg sm:text-2xl">🪶</div>
+            <div class="text-[10px] sm:text-xs font-extrabold truncate">Apprendre</div>
+            <div class="hidden sm:block text-[9px] text-amber-100">Maîtriser notions</div>
+          </div>
+          <div class="stage-pill rounded-2xl bg-gradient-to-b from-emerald-400 to-green-700 p-2 text-center text-white shadow-glossy border border-emerald-200/50">
+            <div class="text-lg sm:text-2xl">💡</div>
+            <div class="text-[10px] sm:text-xs font-extrabold truncate">Réfléchir</div>
+            <div class="hidden sm:block text-[9px] text-emerald-100">Argumenter</div>
+          </div>
+          <div class="stage-pill rounded-2xl bg-gradient-to-b from-purple-400 to-purple-800 p-2 text-center text-white shadow-glossy border border-purple-200/50">
+            <div class="text-lg sm:text-2xl">✍️</div>
+            <div class="text-[10px] sm:text-xs font-extrabold truncate">Produire</div>
+            <div class="hidden sm:block text-[9px] text-purple-100">Rédaction guidée</div>
+          </div>
+          <div class="stage-pill rounded-2xl bg-gradient-to-b from-cyan-400 to-teal-700 p-2 text-center text-white shadow-glossy border border-cyan-200/50">
+            <div class="text-lg sm:text-2xl">🏆</div>
+            <div class="text-[10px] sm:text-xs font-extrabold truncate">Jouer</div>
+            <div class="hidden sm:block text-[9px] text-cyan-100">Tester acquis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Login & Class Selection Card -->
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 shadow-card border border-white">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>🎓</span> Espace Élève — Révision Interactive
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Établissement : <strong class="text-dzGreen">CEM Toumi Saci</strong> • Enseignant : <strong class="text-slate-700">Fadhel Bachar</strong>
+            </p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold">
+            22 Défis • /20
+          </span>
+        </div>
+
+        <!-- Error Message Box (No alert()) -->
+        <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+          <span>⚠️</span>
+          <span id="loginErrorText">Veuillez saisir votre nom complet et choisir votre classe.</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Student Full Name Input -->
+          <div>
+            <label for="studentNameInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+              1. Nom et Prénom de l’élève :
+            </label>
+            <input type="text" id="studentNameInput" placeholder="Ex : Benali Yasmine..."
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-dzGreen focus:ring-4 focus:ring-dzGreen/15 outline-none text-base font-semibold text-slate-800 transition bg-slate-50 focus:bg-white" />
+          </div>
+
+          <!-- Class Selection Buttons (4AM1, 4AM2, 4AM3, 4AM4) -->
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+              2. Choisis ta classe (4ème AM) :
+            </label>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3" id="classSelectorGroup">
+              <button type="button" onclick="selectClass('4AM1')" data-class="4AM1"
+                class="class-btn py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 font-display font-bold text-base sm:text-lg text-slate-700 transition shadow-sm">
+                4AM1
+              </button>
+              <button type="button" onclick="selectClass('4AM2')" data-class="4AM2"
+                class="class-btn py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 font-display font-bold text-base sm:text-lg text-slate-700 transition shadow-sm">
+                4AM2
+              </button>
+              <button type="button" onclick="selectClass('4AM3')" data-class="4AM3"
+                class="class-btn py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 font-display font-bold text-base sm:text-lg text-slate-700 transition shadow-sm">
+                4AM3
+              </button>
+              <button type="button" onclick="selectClass('4AM4')" data-class="4AM4"
+                class="class-btn py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-emerald-50 font-display font-bold text-base sm:text-lg text-slate-700 transition shadow-sm">
+                4AM4
+              </button>
+            </div>
+          </div>
+
+          <!-- Start Quiz CTA Button -->
+          <button type="button" onclick="startRevision()"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-dzGreen via-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-dzGreen text-white font-display font-bold text-lg shadow-glossy flex items-center justify-center gap-2.5 transition transform active:scale-[0.98]">
+            <span>🚀</span>
+            <span>Commencer la révision (5 Étapes)</span>
+          </button>
+        </div>
+
+        <!-- Bottom Footer inside Card: Quick Course Reminder & Teacher Space Access -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="openMemoModal()"
+            class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>📜</span> Lire les textes & règles avant de commencer
+          </button>
+
+          <button type="button" onclick="openTeacherPinModal()"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow transition">
+            <span>🔐</span> Espace Enseignant
+          </button>
+        </div>
+      </div>
+
+      <!-- Motto Footer Ribbon -->
+      <div class="parchment-box rounded-2xl px-4 py-2.5 text-center">
+        <p class="text-xs font-bold text-amber-950">
+          🌺 « Le souvenir de nos martyrs éclaire notre avenir » — <span class="text-dzRed">Vive l’Algérie Libre !</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 2: ACTIVE INTERACTIVE QUIZ ARENA (5 STAGES / 22 QUESTIONS)
+         ======================================================================== -->
+    <section id="viewQuiz" class="hidden space-y-4">
+
+      <!-- Horizontal 5-Stage Pill Stepper -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="stageStepperBar">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Student Banner Mini-Card -->
+      <div class="bg-white/90 backdrop-blur rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs shadow-sm border border-white">
+        <div class="flex items-center gap-2 truncate">
+          <span class="w-6 h-6 rounded-full bg-dzGreen text-white font-bold flex items-center justify-center text-[11px]" id="studentAvatarInitial">É</span>
+          <span class="font-bold text-slate-800 truncate" id="activeStudentName">Élève</span>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-dzGreen font-extrabold" id="activeStudentClass">4AM1</span>
+        </div>
+        <button type="button" onclick="openMemoModal()" class="text-amber-700 font-bold hover:underline flex items-center gap-1 flex-shrink-0">
+          <span>📖</span> Textes & Règles
+        </button>
+      </div>
+
+      <!-- Question Card Container -->
+      <div id="questionCard" class="bg-white rounded-3xl p-4 sm:p-6 shadow-card border border-slate-100 animate-pop">
+        <!-- Stage & Question Type Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="qTypeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-blue-100 text-blue-800">
+            QCM • Compréhension
+          </span>
+          <span id="qPointsBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+            +1.00 pt
+          </span>
+        </div>
+
+        <!-- Optional Reference Excerpt Box (for reading/grammar context) -->
+        <div id="qContextBox" class="hidden parchment-box rounded-2xl p-3.5 mb-4 text-xs sm:text-sm leading-relaxed text-slate-800">
+          <!-- Populated dynamically when a question includes a text excerpt -->
+        </div>
+
+        <!-- Question Instruction / Consigne -->
+        <h2 id="qPromptText" class="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-4">
+          Consigne de la question...
+        </h2>
+
+        <!-- Interactive Area (Dynamic per question type: qcm, tf, match, classify, order, cloze) -->
+        <div id="qInteractiveArea" class="space-y-3">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Validation Hint Box (shown if student clicks Validate before completing) -->
+        <div id="qWarningBox" class="hidden mt-4 p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-2">
+          <span>💡</span>
+          <span id="qWarningText">Complète ta réponse avant de valider !</span>
+        </div>
+
+        <!-- Pedagogical Correction Feedback Box (shown after Validate) -->
+        <div id="qFeedbackBox" class="hidden mt-4 rounded-2xl p-4 border-2 transition-all">
+          <div class="flex items-start gap-2.5">
+            <span id="qFeedbackIcon" class="text-2xl flex-shrink-0">✅</span>
+            <div class="space-y-1">
+              <h3 id="qFeedbackTitle" class="font-display font-bold text-base">Excellente réponse !</h3>
+              <p id="qFeedbackExplanation" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons Row -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button type="button" id="resetAnswerBtn" onclick="resetCurrentQuestion()"
+            class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+            ↺ Effacer
+          </button>
+
+          <button type="button" id="validateBtn" onclick="validateCurrentQuestion()"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-dzGreen to-emerald-600 hover:from-emerald-700 hover:to-dzGreen text-white font-display font-bold text-base shadow-glossy transition transform active:scale-[0.98]">
+            Valider ma réponse ✓
+          </button>
+
+          <button type="button" id="nextQuestionBtn" onclick="goToNextQuestion()"
+            class="hidden flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-display font-bold text-base shadow-glossy transition transform active:scale-[0.98]">
+            Question suivante →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 3: FINAL CERTIFICATE, SCORE BREAKDOWN & SHARE CARD
+         ======================================================================== -->
+    <section id="viewResults" class="hidden animate-pop space-y-4">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-300">
+        <!-- Certificate Header -->
+        <div class="bg-gradient-to-r from-dzGreen via-emerald-700 to-slate-900 text-white p-5 text-center relative">
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-300">
+            CEM Toumi Saci • Prof. Fadhel Bachar
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+            Attestation de Révision 4AM
+          </h2>
+          <p class="text-xs text-emerald-100 mt-0.5">Séquence : « Gloire à nos Martyrs »</p>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Student Identity & Final Score /20 -->
+          <div class="parchment-box rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold uppercase text-amber-800">Élève & Classe</div>
+            <div class="font-display text-xl font-bold text-slate-900 mt-0.5">
+              <span id="resStudentName">Nom Élève</span> — <span class="text-dzGreen" id="resStudentClass">4AM1</span>
+            </div>
+
+            <div class="my-3 inline-flex flex-col items-center justify-center w-32 h-32 rounded-full bg-white border-4 border-dzGreen shadow-lg">
+              <span class="text-xs font-bold text-slate-400 uppercase">Note Finale</span>
+              <span id="resFinalScore" class="font-display text-3xl font-extrabold text-dzGreen">16.50</span>
+              <span class="text-xs font-extrabold text-slate-500">/ 20</span>
+            </div>
+
+            <div>
+              <span id="resMentionBadge" class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-dzGreen font-extrabold text-sm">
+                🌟 Très Bien — Prêt pour l'examen !
+              </span>
+            </div>
+            <p id="resMotivationalMsg" class="text-xs text-slate-600 mt-2 max-w-md mx-auto">
+              Bravo pour ton engagement ! Tu maîtrises bien la structure argumentative et les outils linguistiques.
+            </p>
+          </div>
+
+          <!-- Performance Breakdown across the 5 Stages -->
+          <div>
+            <h3 class="font-display text-base font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+              <span>📊</span> Bilan par compétence (Les 5 Étapes)
+            </h3>
+            <div id="resStageBreakdown" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Student Result Sync Code (for Teacher Import on GitHub Pages) -->
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-slate-700">📲 Code Bilan (à envoyer à ton professeur) :</span>
+              <button type="button" onclick="copyResultCode()"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold transition">
+                📋 Copier le code
+              </button>
+            </div>
+            <input type="text" id="studentSyncCodeBox" readonly
+              class="w-full text-[11px] font-mono bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-600 select-all" />
+            <p id="copyCodeFeedback" class="hidden text-[11px] font-bold text-dzGreen mt-1">
+              ✅ Code copié ! Tu peux le coller dans un message pour Prof. Fadhel Bachar.
+            </p>
+          </div>
+
+          <!-- Action Buttons: Share via WhatsApp, Restart, Home -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <button type="button" onclick="shareWhatsApp()"
+              class="py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-display font-bold text-sm shadow flex items-center justify-center gap-2 transition">
+              <span>💬</span> Partager mon bilan (WhatsApp)
+            </button>
+            <button type="button" onclick="restartQuizSameStudent()"
+              class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-sm shadow flex items-center justify-center gap-2 transition">
+              <span>🔄</span> Refaire l'entraînement
+            </button>
+          </div>
+          <button type="button" onclick="goHome()"
+            class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            ← Changer d'élève ou retourner à l'accueil
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 4: TEACHER DASHBOARD (ESPACE ENSEIGNANT — PROF. FADHEL BACHAR)
+         ======================================================================== -->
+    <section id="viewTeacher" class="hidden animate-pop space-y-4">
+      <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-2xl border border-amber-400/30">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">
+              CEM Toumi Saci • Administration Pédagogique
+            </span>
+            <h2 class="font-display text-2xl font-bold text-white mt-0.5">
+              Espace Enseignant — Fadhel Bachar
+            </h2>
+          </div>
+          <button type="button" onclick="goHome()"
+            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+            ← Quitter l'espace
+          </button>
+        </div>
+
+        <!-- Global KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="bg-slate-800/90 rounded-2xl p-3 border border-slate-700">
+            <div class="text-[11px] text-slate-400 font-semibold">Visites / Essais</div>
+            <div id="kpiTotalVisits" class="font-display text-2xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-800/90 rounded-2xl p-3 border border-slate-700">
+            <div class="text-[11px] text-slate-400 font-semibold">Moyenne Générale</div>
+            <div id="kpiAvgScore" class="font-display text-2xl font-extrabold text-amber-400 mt-0.5">0.0/20</div>
+          </div>
+          <div class="bg-slate-800/90 rounded-2xl p-3 border border-slate-700">
+            <div class="text-[11px] text-slate-400 font-semibold">Meilleure Note</div>
+            <div id="kpiMaxScore" class="font-display text-2xl font-extrabold text-emerald-400 mt-0.5">0.0/20</div>
+          </div>
+          <div class="bg-slate-800/90 rounded-2xl p-3 border border-slate-700">
+            <div class="text-[11px] text-slate-400 font-semibold">Taux de Réussite</div>
+            <div id="kpiPassRate" class="font-display text-2xl font-extrabold text-sky-400 mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <!-- Class Filter Tabs & Per-Class Summary -->
+        <div class="mt-5">
+          <div class="text-xs font-bold text-slate-300 mb-2">Filtrer par classe (4AM) :</div>
+          <div class="flex flex-wrap gap-1.5" id="teacherClassFilters">
+            <button onclick="filterTeacherClass('ALL')" data-filter="ALL"
+              class="t-filter-btn px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">
+              Toutes (0)
+            </button>
+            <button onclick="filterTeacherClass('4AM1')" data-filter="4AM1"
+              class="t-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+              4AM1 (0)
+            </button>
+            <button onclick="filterTeacherClass('4AM2')" data-filter="4AM2"
+              class="t-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+              4AM2 (0)
+            </button>
+            <button onclick="filterTeacherClass('4AM3')" data-filter="4AM3"
+              class="t-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+              4AM3 (0)
+            </button>
+            <button onclick="filterTeacherClass('4AM4')" data-filter="4AM4"
+              class="t-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+              4AM4 (0)
+            </button>
+          </div>
+        </div>
+
+        <!-- Competency Diagnostics (5 Stages Average) -->
+        <div class="mt-5 bg-slate-800/60 rounded-2xl p-4 border border-slate-700/80">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+            📈 Taux de maîtrise par étape (Diagnostic Remédiation)
+          </h3>
+          <div id="teacherStageStats" class="space-y-2.5 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Import / Export Tools -->
+        <div class="mt-5 bg-slate-800/60 rounded-2xl p-4 border border-slate-700/80 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+            💾 Gestion des données & Importation mobile
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportCSV()"
+              class="px-3.5 py-2 rounded-xl bg-dzGreen hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+              <span>📥</span> Exporter Excel (.CSV)
+            </button>
+
+            <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+              <span>📤</span> Importer fichier (.CSV)
+              <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importCSVFile(event)" />
+            </label>
+
+            <button type="button" onclick="toggleImportCodeArea()"
+              class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition">
+              <span>📲</span> Importer Code Élève
+            </button>
+
+            <button type="button" onclick="openConfirmClearModal()"
+              class="px-3.5 py-2 rounded-xl bg-red-600/80 hover:bg-red-600 text-white text-xs font-bold flex items-center gap-1.5 transition ml-auto">
+              <span>🗑️</span> Réinitialiser
+            </button>
+          </div>
+
+          <!-- Collapsible Paste Student Code Box -->
+          <div id="importCodeDrawer" class="hidden pt-2 border-t border-slate-700 space-y-2">
+            <label class="block text-[11px] text-slate-300">
+              Collez ici le <strong>Code Bilan</strong> envoyé par un élève depuis son téléphone :
+            </label>
+            <div class="flex gap-2">
+              <input type="text" id="pasteStudentCodeInput" placeholder="GLR4AM|..."
+                class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-600 text-xs font-mono text-white" />
+              <button type="button" onclick="importStudentCode()"
+                class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs">
+                Ajouter
+              </button>
+            </div>
+            <p id="importCodeStatus" class="hidden text-xs font-bold"></p>
+          </div>
+        </div>
+
+        <!-- Student Results Table -->
+        <div class="mt-5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2.5">
+            📋 Relevé des visites et notes des élèves
+          </h3>
+          <div id="teacherRecordsList" class="space-y-2 max-h-96 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL 1: TEACHER PIN AUTHENTICATION MODAL
+       ========================================================================== -->
+  <div id="teacherPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop">
+      <div class="text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 text-2xl flex items-center justify-center mx-auto mb-3 shadow">
+          🔐
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900">Accès Espace Enseignant</h3>
+        <p class="text-xs text-slate-500 mt-1">Réservé à M. <strong>Fadhel Bachar</strong> (CEM Toumi Saci)</p>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label for="teacherPinInput" class="block text-xs font-bold text-slate-600 mb-1">Code PIN d'accès :</label>
+          <input type="password" id="teacherPinInput" placeholder="Entrez le code PIN..."
+            onkeydown="if(event.key==='Enter') verifyTeacherPin()"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-slate-900 outline-none text-center font-mono text-base font-bold tracking-wider" />
+        </div>
+
+        <p id="pinErrorMsg" class="hidden text-xs font-bold text-red-600 text-center">
+          ❌ Code PIN incorrect. Veuillez réessayer.
+        </p>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeTeacherPinModal()"
+            class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Annuler
+          </button>
+          <button type="button" onclick="verifyTeacherPin()"
+            class="flex-1 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs shadow">
+            Déverrouiller
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: FICHE MÉMOIRE (TEXTES SUPPORTS & RÈGLES DE COURS)
+       ========================================================================== -->
+  <div id="memoModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-dzGreen to-emerald-800 text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-bold">📖 Fiche Mémoire & Textes Supports</h3>
+          <p class="text-[11px] text-emerald-100">CEM Toumi Saci • Prof. Fadhel Bachar</p>
+        </div>
+        <button onclick="closeMemoModal()" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tabs inside Memo Modal -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-3 pt-2 gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="switchMemoTab('textes')" id="memoTabTextes"
+          class="memo-tab px-3 py-2 rounded-t-xl bg-white text-dzGreen font-extrabold text-xs border-t border-x border-slate-200">
+          📜 Textes étudiés
+        </button>
+        <button onclick="switchMemoTab('grammaire')" id="memoTabGrammaire"
+          class="memo-tab px-3 py-2 rounded-t-xl text-slate-600 font-bold text-xs">
+          🪶 PSR / PSC & Présent
+        </button>
+        <button onclick="switchMemoTab('vocabulaire')" id="memoTabVocabulaire"
+          class="memo-tab px-3 py-2 rounded-t-xl text-slate-600 font-bold text-xs">
+          💡 Connecteurs & Lexique
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <!-- Tab 1: Reference Texts -->
+        <div id="memoContentTextes" class="space-y-4">
+          <div class="parchment-box rounded-2xl p-3.5">
+            <h4 class="font-display font-bold text-dzGreen text-sm mb-1">1. Les enfants algériens durant la Révolution</h4>
+            <p>
+              « Durant la guerre de Libération nationale, les enfants algériens jouent un rôle héroïque aux côtés des adultes. Personnellement, j’estime que leur contribution est décisive pour le succès de la Révolution. D’abord, ces jeunes courageux assurent la liaison en transportant secrètement des messages et des médicaments aux moudjahidine dans les maquis. Ensuite, ils surveillent les mouvements de l’armée coloniale pour alerter les combattants en cas de danger. Enfin, plusieurs d’entre eux, comme le petit Omar, sacrifient leur vie avec bravoure pour que l’Algérie vive libre et indépendante. »
+            </p>
+          </div>
+
+          <div class="parchment-box rounded-2xl p-3.5">
+            <h4 class="font-display font-bold text-dzGreen text-sm mb-1">2. Ali La Pointe, le lion de la Casbah</h4>
+            <p>
+              « Massu, général français à la tête des parachutistes, mène un combat acharné contre Ali La Pointe, chef des fidaïyine d’Alger et redoutable stratège révolutionnaire. À mon avis, ce héros intrépide incarne toute l’intelligence et la bravoure de la résistance urbaine durant la Bataille d’Alger. D’abord, il fait occuper les hauteurs des terrasses. Puis, les fidaïyine attaquent par des opérations éclairs. Enfin, ils se replient par les passages des toits et les caches secrètes. En somme, encerclé le 8 octobre 1957 au 5 rue des Abderrames, Ali La Pointe a refusé de se rendre jusqu’à son dernier souffle. »
+            </p>
+          </div>
+
+          <div class="parchment-box rounded-2xl p-3.5">
+            <h4 class="font-display font-bold text-dzGreen text-sm mb-1">3. La bataille de Ghout Sultan (Oued Souf)</h4>
+            <p>
+              « Le 16 janvier 1956, une terrible bataille éclate à Ghout Sultan, dans la région d’Oued Souf. À mon avis, les moudjahidine qui participent à cette bataille sont de véritables héros. D’abord, les 56 moudjahidine dirigés par Bachir Meziane organisent leur résistance. Ensuite, ils affrontent courageusement les soldats français malgré le manque de moyens. Enfin, plusieurs combattants tombent au champ d’honneur pour la patrie. »
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Grammar & Conjugation Rules -->
+        <div id="memoContentGrammaire" class="hidden space-y-3">
+          <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+            <h4 class="font-bold text-blue-900 mb-1">🔹 La Proposition Subordonnée Relative (PSR)</h4>
+            <p>Elle complète <strong>un nom ou un pronom (l’antécédent)</strong>. Elle est introduite par un pronom relatif :</p>
+            <ul class="list-disc pl-5 mt-1 space-y-1">
+              <li><strong>qui</strong> = <strong>Sujet</strong> du verbe de la PSR (Ex. : <em>Les martyrs <u>qui ont donné leur vie</u>...</em>).</li>
+              <li><strong>que</strong> = <strong>COD</strong> du verbe de la PSR (Ex. : <em>La liberté <u>que le peuple défendait</u>...</em>).</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200">
+            <h4 class="font-bold text-purple-900 mb-1">🔸 La Proposition Subordonnée Complétive (PSC)</h4>
+            <p>Elle complète <strong>un verbe</strong> (souvent d’opinion ou de déclaration : <em>savoir, penser, raconter, estimer...</em>) et est introduite par la conjonction <strong>que</strong> (Ex. : <em>Les Algériens savent <u>que l’indépendance a été arrachée</u>...</em>).</p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <h4 class="font-bold text-amber-900 mb-1">⏱️ Le Présent de Narration</h4>
+            <p>C’est l’emploi du <strong>présent de l’indicatif</strong> pour raconter des faits passés (1954, 1956, 1957...).<br/>
+            <strong>Sa valeur :</strong> Il rend le récit historique plus vivant, plus dynamique et plus proche du lecteur.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Vocabulary & Structure -->
+        <div id="memoContentVocabulaire" class="hidden space-y-3">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <h4 class="font-bold text-emerald-900 mb-1">🔗 Les connecteurs d’énumération</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Introduire le 1er argument :</strong> D’abord, Tout d’abord, En premier lieu.</li>
+              <li><strong>Ajouter un argument :</strong> Ensuite, Puis, De plus, Par ailleurs.</li>
+              <li><strong>Terminer l’énumération :</strong> Enfin, Pour finir, En dernier lieu.</li>
+            </ul>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <h4 class="font-bold text-rose-900 mb-1">✨ Lexique mélioratif / dépréciatif & Exemples</h4>
+            <p><strong>Lexique mélioratif (valorisant) :</strong> exprime un jugement positif pour honorer nos héros (<em>héroïque, valeureux, intrépide, bravoure, glorieux, sacrifice sublime</em>).</p>
+            <p class="mt-1"><strong>Lexique dépréciatif (dévalorisant) :</strong> exprime un jugement négatif pour dénoncer l’occupation (<em>cruel, barbare, féroce, oppression, injuste</em>).</p>
+            <p class="mt-1"><strong>Articulateurs d’exemple :</strong> <em>notamment, par exemple, comme, pour preuve</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-slate-50 border-t border-slate-200 text-right">
+        <button onclick="closeMemoModal()" class="px-5 py-2.5 rounded-xl bg-dzGreen text-white font-bold text-xs">
+          J'ai compris ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: CUSTOM CONFIRMATION MODAL (NEVER USE NATIVE confirm()/alert())
+       ========================================================================== -->
+  <div id="customConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop text-center">
+      <div id="confirmModalIcon" class="text-3xl mb-2">⚠️</div>
+      <h3 id="confirmModalTitle" class="font-display text-lg font-bold text-slate-900">Confirmation</h3>
+      <p id="confirmModalMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Êtes-vous sûr ?</p>
+      <div class="flex gap-2.5 mt-5">
+        <button type="button" onclick="closeCustomConfirm()"
+          class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+          Annuler
+        </button>
+        <button type="button" id="confirmModalActionBtn"
+          class="flex-1 py-2.5 rounded-xl bg-dzRed hover:bg-red-700 text-white font-bold text-xs shadow">
+          Confirmer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC & PEDAGOGICAL QUESTION BANK (22 QUESTIONS = 20.00 PTS)
+       ========================================================================== -->
+  <script>
+    /* ========================================================================
+       1. CONSTANTS, CONFIGURATION & STATE
+       ======================================================================== */
+    const TEACHER_PIN = '21Fad@B21';
+    const STORAGE_KEY = 'cem_toumi_saci_gloire_martyrs_v1';
+
+    const STAGES = [
+      { id: 0, name: 'Comprendre', subtitle: 'Découvrir le passé', icon: '📖', color: 'from-sky-500 to-blue-700', badgeBg: 'bg-blue-100 text-blue-800' },
+      { id: 1, name: 'Apprendre', subtitle: 'Grammaire & Conjugaison', icon: '🪶', color: 'from-amber-500 to-orange-600', badgeBg: 'bg-amber-100 text-amber-900' },
+      { id: 2, name: 'Réfléchir', subtitle: 'Argumenter & Lexique', icon: '💡', color: 'from-emerald-500 to-green-700', badgeBg: 'bg-emerald-100 text-emerald-800' },
+      { id: 3, name: 'Produire', subtitle: 'Rédaction guidée', icon: '✍️', color: 'from-purple-500 to-purple-800', badgeBg: 'bg-purple-100 text-purple-800' },
+      { id: 4, name: 'Jouer', subtitle: 'Défi final', icon: '🏆', color: 'from-cyan-500 to-teal-700', badgeBg: 'bg-cyan-100 text-cyan-800' }
+    ];
+
+    /* ========================================================================
+       2. COMPLETE 22-QUESTION CURRICULUM BANK (SUM OF POINTS = 20.00 / 20)
+       Strictly based on CEM Toumi Saci lesson plans & revision worksheet.
+       No free writing — only structured interactive tasks!
+       ======================================================================== */
+    const QUESTIONS = [
+      /* ----------------------------------------------------------------------
+         STAGE 1: COMPRENDRE (5 Questions = 5.00 pts)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'Q1',
+        stage: 0,
+        type: 'qcm',
+        typeLabel: 'QCM • Compréhension de l’écrit',
+        points: 1.0,
+        contextTitle: 'Extrait : « Gloire à nos martyrs »',
+        contextText: '« Durant la guerre de Libération nationale, les enfants algériens jouent un rôle héroïque aux côtés des adultes. Personnellement, j’estime que leur contribution est décisive pour le succès de la Révolution... »',
+        prompt: 'Quel est le thème principal (de quoi parle le texte) ?',
+        options: [
+          'La construction des écoles après l’indépendance de l’Algérie.',
+          'Le rôle héroïque des enfants algériens durant la guerre de Libération nationale.',
+          'L’organisation des fêtes culturelles dans la région d’Oued Souf.',
+          'Les difficultés des soldats français dans les montagnes de l’Ouarsenis.'
+        ],
+        correctIndex: 1,
+        explanation: 'Le thème répond à la question « De quoi parle le texte ? ». Dès la première phrase, l’auteur présente le rôle héroïque des enfants algériens pendant la guerre de Libération nationale.'
+      },
+      {
+        id: 'Q2',
+        stage: 0,
+        type: 'qcm',
+        typeLabel: 'QCM • Identifier la thèse',
+        points: 1.0,
+        contextTitle: 'Indice : Repère le verbe d’opinion (« j’estime que... »)',
+        contextText: '« Personnellement, j’estime que leur contribution est décisive pour le succès de la Révolution. D’abord, ces jeunes courageux assurent la liaison... »',
+        prompt: 'Quelle est la thèse (l’opinion) défendue par l’auteur dans ce texte ?',
+        options: [
+          'Les enfants transportaient des médicaments aux moudjahidine.',
+          'Le petit Omar a vécu au cœur de la Casbah d’Alger en 1957.',
+          'La contribution des enfants algériens est décisive pour le succès de la Révolution.',
+          'Les adultes combattaient seuls dans les maquis.'
+        ],
+        correctIndex: 2,
+        explanation: 'La thèse est l’opinion défendue par l’auteur, introduite ici par l’expression « Personnellement, j’estime que... ». Le transport des médicaments est un argument qui justifie cette thèse.'
+      },
+      {
+        id: 'Q3',
+        stage: 0,
+        type: 'tf',
+        typeLabel: 'Vrai ou Faux • Ali La Pointe',
+        points: 1.0,
+        contextTitle: 'Support : « Ali La Pointe, le lion de la Casbah »',
+        contextText: '« Ali La Pointe, chef des fidaïyine d’Alger et redoutable stratège révolutionnaire, fait occuper les hauteurs des terrasses. Encerclé le 8 octobre 1957 au numéro 5 de la rue des Abderrames, il a refusé de se rendre jusqu’à son dernier souffle. »',
+        prompt: 'Lis attentivement l’extrait puis indique si chaque affirmation est Vraie ou Fausse :',
+        statements: [
+          { text: 'Ali La Pointe était un général français à la tête des parachutistes.', answer: false },
+          { text: 'Il a fait occuper les terrasses pour empêcher l’ennemi de contrôler la Casbah.', answer: true },
+          { text: 'Il a préféré mourir en héros plutôt que de se rendre le 8 octobre 1957.', answer: true }
+        ],
+        explanation: 'C’est Massu qui dirigeait les parachutistes français. Ali La Pointe était le chef des fidaïyine d’Alger et un stratège courageux qui a résisté jusqu’à son dernier souffle.'
+      },
+      {
+        id: 'Q4',
+        stage: 0,
+        type: 'order',
+        typeLabel: 'Chronologie • La bataille de Ghout Sultan',
+        points: 1.0,
+        contextTitle: 'Support : « La bataille de Ghout Sultan » (16 janvier 1956 — Oued Souf)',
+        contextText: 'Remets dans l’ordre chronologique les étapes de cette bataille héroïque menée par 56 moudjahidine sous le commandement de Bachir Meziane.',
+        items: [
+          'La bataille éclate le 16 janvier 1956 à Ghout Sultan (Oued Souf).',
+          'D’abord, les 56 moudjahidine dirigés par Bachir Meziane organisent leur résistance.',
+          'Ensuite, ils affrontent courageusement les soldats français malgré le manque de moyens.',
+          'Enfin, plusieurs combattants tombent au champ d’honneur pour la patrie.'
+        ],
+        explanation: 'L’ordre suit le déroulement du récit historique et les connecteurs d’énumération : déclenchement de la bataille → D’abord (organisation) → Ensuite (affrontement) → Enfin (sacrifice héroïque).'
+      },
+      {
+        id: 'Q5',
+        stage: 0,
+        type: 'match',
+        typeLabel: 'Association • Figures de la Révolution',
+        points: 1.0,
+        prompt: 'Relie chaque figure ou bataille étudiée en classe à son fait historique correspondant :',
+        leftItems: [
+          { id: 'L1', text: 'Le petit Omar' },
+          { id: 'L2', text: 'Ali La Pointe' },
+          { id: 'L3', text: 'Moustafa Ben Boulaïd' },
+          { id: 'L4', text: 'Bachir Meziane' }
+        ],
+        rightItems: [
+          { id: 'R1', text: 'Jeune agent de liaison héroïque dans la Casbah en 1957' },
+          { id: 'R2', text: 'Stratège des fidaïyine durant la Bataille d’Alger' },
+          { id: 'R3', text: 'Dirigeant des Aurès ayant préparé le 1er Novembre 1954' },
+          { id: 'R4', text: 'Chef des 56 moudjahidine à Ghout Sultan (Oued Souf)' }
+        ],
+        pairs: { L1: 'R1', L2: 'R2', L3: 'R3', L4: 'R4' },
+        explanation: 'Chaque texte de la séquence met en lumière le courage d’un héros algérien : le petit Omar (liaison), Ali La Pointe (Bataille d’Alger), Ben Boulaïd (Aurès) et Bachir Meziane (Ghout Sultan).'
+      },
+
+      /* ----------------------------------------------------------------------
+         STAGE 2: APPRENDRE — GRAMMAIRE & CONJUGAISON (5 Questions = 4.50 pts)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'Q6',
+        stage: 1,
+        type: 'classify',
+        typeLabel: 'Classification • Grammaire (PSR vs PSC)',
+        points: 1.0,
+        prompt: 'Classe chaque phrase selon la nature de la proposition subordonnée introduite par « qui » ou « que » :',
+        buckets: [
+          { id: 'PSR', label: 'PSR (complète un nom antécédent)', color: 'border-blue-500 bg-blue-50 text-blue-900' },
+          { id: 'PSC', label: 'PSC (complète un verbe)', color: 'border-purple-500 bg-purple-50 text-purple-900' }
+        ],
+        chips: [
+          { id: 'C1', text: 'Les Algériens savent que l’indépendance a été arrachée.', bucket: 'PSC' },
+          { id: 'C2', text: 'Nous honorons les martyrs qui ont donné leur vie.', bucket: 'PSR' },
+          { id: 'C3', text: 'Les anciens racontent que la bataille fut décisive.', bucket: 'PSC' },
+          { id: 'C4', text: 'Le monument que nous visitons symbolise nos héros.', bucket: 'PSR' }
+        ],
+        explanation: 'Dans « savent que... » et « racontent que... », la subordonnée complète un verbe (PSC). Dans « les martyrs qui... » et « le monument que... », elle complète un nom antécédent (PSR).'
+      },
+      {
+        id: 'Q7',
+        stage: 1,
+        type: 'cloze',
+        typeLabel: 'Complétion • Pronoms relatifs (qui / que)',
+        points: 1.0,
+        prompt: 'Complète les phrases suivantes (inspirées du texte sur Moustafa Ben Boulaïd) avec « qui » (sujet) ou « que » (COD) :',
+        template: '1. Ce dirigeant, [1] a participé à la préparation du 1er Novembre 1954, a soutenu les hommes [2] rejoignaient le maquis. 2. Cette détermination, [3] les obstacles n’ont pas brisée, rappelle la valeur de la liberté [4] le peuple défendait.',
+        blanks: [
+          { id: 1, answer: 'qui' },
+          { id: 2, answer: 'qui' },
+          { id: 3, answer: 'que' },
+          { id: 4, answer: 'que' }
+        ],
+        bank: ['qui', 'qui', 'que', 'que', 'où', 'dont'],
+        explanation: 'On emploie « qui » lorsqu’il est sujet du verbe (qui a participé, qui rejoignaient) et « que » lorsqu’il est COD (les obstacles n’ont pas brisé quoi ? cette détermination ; le peuple défendait quoi ? la liberté).'
+      },
+      {
+        id: 'Q8',
+        stage: 1,
+        type: 'tf',
+        typeLabel: 'Vrai ou Faux • Règles de langue',
+        points: 0.75,
+        prompt: 'Vérifie tes connaissances grammaticales sur la PSR, la PSC et le présent de narration :',
+        statements: [
+          { text: 'Dans une PSR, le pronom relatif « que » occupe toujours la fonction de sujet.', answer: false },
+          { text: 'La proposition subordonnée complétive (PSC) complète généralement un verbe d’opinion ou de parole.', answer: true },
+          { text: 'Le présent de narration sert à raconter un fait passé en le rendant plus vivant.', answer: true }
+        ],
+        explanation: 'Attention : dans la PSR, « qui » est sujet et « que » est COD ! La PSC complète un verbe, et le présent de narration actualise un événement passé.'
+      },
+      {
+        id: 'Q9',
+        stage: 1,
+        type: 'cloze',
+        typeLabel: 'Conjugaison • Présent de narration (Activité 3)',
+        points: 1.0,
+        prompt: 'Conjugue les verbes au présent de narration en choisissant les bonnes formes verbales :',
+        template: '1. En 1957, le petit Omar [1] (porter) courageusement les messages secrets et [2] (choisir) de risquer sa vie. 2. Malgré le danger, les jeunes patriotes [3] (franchir) les barrages ennemis et [4] (faire) preuve d’une bravoure exemplaire.',
+        blanks: [
+          { id: 1, answer: 'porte' },
+          { id: 2, answer: 'choisit' },
+          { id: 3, answer: 'franchissent' },
+          { id: 4, answer: 'font' }
+        ],
+        bank: ['porte', 'choisit', 'franchissent', 'font', 'portait', 'choisissent', 'faisaient'],
+        explanation: 'Au présent de l’indicatif : 3e pers. du singulier → il porte (1er gr.) / il choisit (2e gr. avec -it). 3e pers. du pluriel → ils franchissent (2e gr. avec -issent) / ils font (3e gr.).'
+      },
+      {
+        id: 'Q10',
+        stage: 1,
+        type: 'qcm',
+        typeLabel: 'QCM • Valeur du présent de narration',
+        points: 0.75,
+        contextTitle: 'Phrase tirée du texte « La bataille de Djebel M’zi » :',
+        contextText: '« En 1956, dans les montagnes de l’Ouarsenis, les moudjahidine affrontent les soldats français et défendent courageusement leurs positions. »',
+        prompt: 'Pourquoi l’auteur conjugue-t-il les verbes « affrontent » et « défendent » au présent alors que la bataille a eu lieu en 1956 ?',
+        options: [
+          'Parce que la bataille se déroule aujourd’hui au moment où l’on parle.',
+          'Pour exprimer une habitude quotidienne actuelle.',
+          'Pour rendre le récit historique plus vivant, dynamique et proche du lecteur.',
+          'Parce qu’il s’agit d’une vérité scientifique permanente.'
+        ],
+        correctIndex: 2,
+        explanation: 'C’est la valeur du présent de narration : il transpose une action passée (1956) au présent afin de la rendre plus vivante et frappante pour le lecteur.'
+      },
+
+      /* ----------------------------------------------------------------------
+         STAGE 3: RÉFLÉCHIR — ARGUMENTER & LEXIQUE (4 Questions = 3.50 pts)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'Q11',
+        stage: 2,
+        type: 'classify',
+        typeLabel: 'Classification • Connecteurs d’énumération',
+        points: 1.0,
+        prompt: 'Classe chaque connecteur d’énumération selon son rôle dans l’organisation des arguments :',
+        buckets: [
+          { id: 'INTRO', label: '1er argument', color: 'border-sky-500 bg-sky-50 text-sky-900' },
+          { id: 'AJOUT', label: 'Ajouter un argument', color: 'border-amber-500 bg-amber-50 text-amber-900' },
+          { id: 'FIN', label: 'Dernier argument', color: 'border-emerald-500 bg-emerald-50 text-emerald-900' }
+        ],
+        chips: [
+          { id: 'K1', text: 'Tout d’abord', bucket: 'INTRO' },
+          { id: 'K2', text: 'En premier lieu', bucket: 'INTRO' },
+          { id: 'K3', text: 'De plus', bucket: 'AJOUT' },
+          { id: 'K4', text: 'Par ailleurs', bucket: 'AJOUT' },
+          { id: 'K5', text: 'Enfin', bucket: 'FIN' },
+          { id: 'K6', text: 'En dernier lieu', bucket: 'FIN' }
+        ],
+        explanation: 'Les connecteurs d’énumération structurent l’argumentation : Tout d’abord / En premier lieu (début), De plus / Par ailleurs / Ensuite (ajout), Enfin / En dernier lieu (fin).'
+      },
+      {
+        id: 'Q12',
+        stage: 2,
+        type: 'classify',
+        typeLabel: 'Vocabulaire • Mélioratif vs Dépréciatif (Thème des Martyrs)',
+        points: 1.0,
+        prompt: 'Classe ces mots et expressions selon qu’ils valorisent nos martyrs (Lexique mélioratif) ou dénoncent le colonialisme (Lexique dépréciatif) :',
+        buckets: [
+          { id: 'MEL', label: '🟢 Lexique Mélioratif (Valorisant)', color: 'border-emerald-600 bg-emerald-50 text-emerald-900' },
+          { id: 'DEP', label: '🔴 Lexique Dépréciatif (Dévalorisant)', color: 'border-rose-600 bg-rose-50 text-rose-900' }
+        ],
+        chips: [
+          { id: 'M1', text: 'Un sacrifice héroïque', bucket: 'MEL' },
+          { id: 'M2', text: 'Une bravoure exemplaire', bucket: 'MEL' },
+          { id: 'M3', text: 'Des combattants intrépides', bucket: 'MEL' },
+          { id: 'M4', text: 'Une oppression brutale', bucket: 'DEP' },
+          { id: 'M5', text: 'Des massacres barbares', bucket: 'DEP' },
+          { id: 'M6', text: 'Une armée coloniale cruelle', bucket: 'DEP' }
+        ],
+        explanation: 'Le lexique mélioratif (héroïque, bravoure exemplaire, intrépides) exprime l’admiration envers nos chouhada. Le lexique dépréciatif (brutale, barbares, cruelle) condamne l’occupant.'
+      },
+      {
+        id: 'Q13',
+        stage: 2,
+        type: 'cloze',
+        typeLabel: 'Lexique & Exemple • Valoriser nos héros',
+        points: 0.75,
+        prompt: 'Complète cette phrase valorisante sur nos martyrs en utilisant un lexique mélioratif et un articulateur d’exemple :',
+        template: 'Nos martyrs ont fait preuve d’un courage [1] face à un ennemi [2], [3] les héros de la Bataille d’Alger qui ont offert leur jeunesse pour une Algérie [4].',
+        blanks: [
+          { id: 1, answer: 'admirable' },
+          { id: 2, answer: 'impitoyable' },
+          { id: 3, answer: 'notamment' },
+          { id: 4, answer: 'libre' }
+        ],
+        bank: ['admirable', 'impitoyable', 'notamment', 'libre', 'banal', 'c’est pourquoi'],
+        explanation: '« Admirable » et « libre » appartiennent au lexique mélioratif pour honorer les martyrs ; « impitoyable » qualifie l’ennemi (dépréciatif) ; « notamment » introduit un exemple précis.'
+      },
+      {
+        id: 'Q14',
+        stage: 2,
+        type: 'match',
+        typeLabel: 'Association • Structure argumentative',
+        points: 0.75,
+        prompt: 'Relie chaque phrase à son rôle précis dans un texte narratif à visée argumentative :',
+        leftItems: [
+          { id: 'S1', text: '« Le 1er Novembre 1954, la glorieuse Révolution éclate en Algérie. »' },
+          { id: 'S2', text: '« Je suis convaincu qu’honorer nos martyrs est un devoir sacré. »' },
+          { id: 'S3', text: '« D’abord, ils ont résisté malgré le manque d’armes. »' },
+          { id: 'S4', text: '« C’est pourquoi nous devons préserver leur héritage. »' }
+        ],
+        rightItems: [
+          { id: 'T1', text: 'Présentation du thème (fait historique)' },
+          { id: 'T2', text: 'Formulation de la thèse (opinion)' },
+          { id: 'T3', text: 'Argument introduit par un connecteur' },
+          { id: 'T4', text: 'Conclusion réaffirmant le devoir de mémoire' }
+        ],
+        pairs: { S1: 'T1', S2: 'T2', S3: 'T3', S4: 'T4' },
+        explanation: 'Un paragraphe narratif à visée argumentative s’organise en 4 étapes : Thème (événement) → Thèse (opinion) → Arguments (D’abord, Ensuite, Enfin) → Conclusion.'
+      },
+
+      /* ----------------------------------------------------------------------
+         STAGE 4: PRODUIRE — RÉDACTION GUIDÉE UNIQUEMENT (4 Questions = 4.50 pts)
+         (Ordre d'idées et paragraphes à trous — aucune écriture libre)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'Q15',
+        stage: 3,
+        type: 'order',
+        typeLabel: 'Organisation • Plan du texte argumentatif',
+        points: 1.0,
+        prompt: 'Remets dans l’ordre logique les 4 étapes de construction d’un paragraphe narratif à visée argumentative :',
+        items: [
+          '1. Introduction (Thème) : Situer l’événement historique au présent de narration.',
+          '2. Prise de position (Thèse) : Exprimer clairement son opinion avec un verbe d’opinion.',
+          '3. Développement : Présenter les arguments introduits par D’abord, Ensuite, Enfin.',
+          '4. Conclusion : Confirmer son point de vue avec « C’est pourquoi » ou « En somme ».'
+        ],
+        explanation: 'Ce plan en 4 étapes garantit la cohérence de ta production écrite le jour de l’examen.'
+      },
+      {
+        id: 'Q16',
+        stage: 3,
+        type: 'cloze',
+        typeLabel: 'Paragraphe à trous • Fiche de révision (Activité 4)',
+        points: 1.5,
+        prompt: 'Complète ce paragraphe narratif à visée argumentative en plaçant les 6 expressions à la bonne place :',
+        template: '[1] demeure une épopée inoubliable dans l’histoire de l’humanité. Je suis convaincu que rendre hommage à nos martyrs est [2]. [3], durant sept années et demie, des hommes et des femmes courageux [4] ont affronté la torture et la mort avec dignité pour que notre drapeau flotte librement. [5], [6] en bâtissant une Algérie forte et prospère.',
+        blanks: [
+          { id: 1, answer: 'La Révolution algérienne' },
+          { id: 2, answer: 'un devoir sacré' },
+          { id: 3, answer: 'En effet' },
+          { id: 4, answer: 'qui ont versé leur sang' },
+          { id: 5, answer: 'C’est pourquoi' },
+          { id: 6, answer: 'nous devons préserver leur héritage' }
+        ],
+        bank: [
+          'La Révolution algérienne',
+          'un devoir sacré',
+          'En effet',
+          'qui ont versé leur sang',
+          'C’est pourquoi',
+          'nous devons préserver leur héritage'
+        ],
+        explanation: 'Paragraphe parfait : Thème (La Révolution algérienne) + Thèse (un devoir sacré) + Justification (En effet + PSR « qui ont versé leur sang ») + Conclusion (C’est pourquoi, nous devons préserver leur héritage).'
+      },
+      {
+        id: 'Q17',
+        stage: 3,
+        type: 'order',
+        typeLabel: 'Remise en ordre • Rôle des femmes algériennes',
+        points: 1.0,
+        prompt: 'Reconstitue ce paragraphe argumentatif sur le rôle des femmes algériennes durant la Révolution :',
+        items: [
+          'À mon avis, les femmes algériennes ont joué un rôle capital durant la guerre de Libération.',
+          'Tout d’abord, elles soignent les moudjahidine blessés dans les maquis.',
+          'Ensuite, elles transportent secrètement les armes et les messages dans les villes.',
+          'Enfin, plusieurs héroïnes comme Hassiba Ben Bouali sacrifient leur vie pour la liberté.'
+        ],
+        explanation: 'On commence par l’opinion (thèse : « À mon avis... »), puis on enchaîne les trois arguments grâce aux connecteurs : Tout d’abord → Ensuite → Enfin.'
+      },
+      {
+        id: 'Q18',
+        stage: 3,
+        type: 'cloze',
+        typeLabel: 'Synthèse guidée • Ali La Pointe (Fiche Séquence 02)',
+        points: 1.0,
+        prompt: 'Complète le résumé du texte sur Ali La Pointe à l’aide des mots proposés :',
+        template: 'Ali La Pointe est un [1] de la [2] algérienne. Il fait preuve d’intelligence et de [3] en organisant des [4] efficaces. Les [5] profitent de leur connaissance de la Casbah pour surprendre leurs [6].',
+        blanks: [
+          { id: 1, answer: 'héros' },
+          { id: 2, answer: 'résistance' },
+          { id: 3, answer: 'bravoure' },
+          { id: 4, answer: 'stratégies' },
+          { id: 5, answer: 'fidaïyine' },
+          { id: 6, answer: 'ennemis' }
+        ],
+        bank: ['héros', 'résistance', 'bravoure', 'stratégies', 'fidaïyine', 'ennemis'],
+        explanation: 'Cette synthèse reprend le lexique clé de la séquence : héros, résistance, bravoure, stratégies, fidaïyine et ennemis.'
+      },
+
+      /* ----------------------------------------------------------------------
+         STAGE 5: JOUER — DÉFI FINAL EXPRESS (4 Questions = 2.50 pts)
+         ---------------------------------------------------------------------- */
+      {
+        id: 'Q19',
+        stage: 4,
+        type: 'qcm',
+        typeLabel: 'Défi Éclair • Chasse l’intrus !',
+        points: 0.5,
+        prompt: 'Parmi ces quatre adjectifs utilisés dans la séquence, lequel N’EST PAS mélioratif (valorisant) pour qualifier un martyr ?',
+        options: [
+          'Intrépide',
+          'Valeureux',
+          'Craintif',
+          'Héroïque'
+        ],
+        correctIndex: 2,
+        explanation: '« Craintif » (peureux) est un adjectif dépréciatif, contraire au courage de nos martyrs qui étaient intrépides, valeureux et héroïques !'
+      },
+      {
+        id: 'Q20',
+        stage: 4,
+        type: 'match',
+        typeLabel: 'Défi Éclair • Boîte à outils de l’élève',
+        points: 0.5,
+        prompt: 'Associe chaque outil de langue à son utilité dans un récit historique argumentatif :',
+        leftItems: [
+          { id: 'O1', text: 'Présent de narration' },
+          { id: 'O2', text: 'PSR (qui / que)' },
+          { id: 'O3', text: 'Lexique mélioratif' },
+          { id: 'O4', text: 'Notamment / Comme' }
+        ],
+        rightItems: [
+          { id: 'U1', text: 'Rendre les événements passés plus vivants' },
+          { id: 'U2', text: 'Préciser un nom et éviter les répétitions' },
+          { id: 'U3', text: 'Valoriser le courage des héros' },
+          { id: 'U4', text: 'Introduire un exemple concret' }
+        ],
+        pairs: { O1: 'U1', O2: 'U2', O3: 'U3', O4: 'U4' },
+        explanation: 'Tu maîtrises parfaitement la boîte à outils linguistiques du programme de 4AM !'
+      },
+      {
+        id: 'Q21',
+        stage: 4,
+        type: 'tf',
+        typeLabel: 'Défi Éclair • Pièges d’examen',
+        points: 0.5,
+        prompt: 'Déjoue ces trois pièges fréquents le jour de la composition :',
+        statements: [
+          { text: 'Dans « Le héros que nous admirons », la subordonnée est une PSC.', answer: false },
+          { text: 'L’articulateur « En somme » sert à introduire une conclusion.', answer: true },
+          { text: 'Les connecteurs d’énumération se placent généralement avant chaque argument.', answer: true }
+        ],
+        explanation: 'Dans « Le héros que nous admirons », « que » complète le nom « Le héros » : c’est donc une PSR ! « En somme » introduit bien la conclusion.'
+      },
+      {
+        id: 'Q22',
+        stage: 4,
+        type: 'cloze',
+        typeLabel: 'Défi Couronne • Construire une thèse parfaite',
+        points: 1.0,
+        prompt: 'Complète cette phrase finale en associant un verbe d’opinion, un adjectif mélioratif et le bon pronom relatif :',
+        template: 'Personnellement, [1] que nos chouhada sont des héros [2] [3] ont sacrifié leur vie pour la liberté [4] nous chérissons aujourd’hui.',
+        blanks: [
+          { id: 1, answer: 'j’estime' },
+          { id: 2, answer: 'inoubliables' },
+          { id: 3, answer: 'qui' },
+          { id: 4, answer: 'que' }
+        ],
+        bank: ['j’estime', 'inoubliables', 'qui', 'que', 'banals'],
+        explanation: 'Félicitations ! Tu as combiné un verbe d’opinion (j’estime), un adjectif mélioratif (inoubliables), une PSR sujet (qui) et une PSR COD (que).'
+      }
+    ];
+
+    /* ========================================================================
+       3. RUNTIME APPLICATION STATE
+       ======================================================================== */
+    let appState = {
+      studentName: '',
+      studentClass: '',
+      currentQuestionIdx: 0,
+      score: 0,
+      stageScores: [0, 0, 0, 0, 0],
+      stageMaxScores: [5.0, 4.5, 3.5, 4.5, 2.5],
+      answersHistory: [],
+      isValidated: false,
+      soundEnabled: true,
+      teacherFilter: 'ALL',
+      // Interactive state for current question
+      qcmSelected: null,
+      tfSelections: {},
+      matchSelectedLeft: null,
+      matchPairs: {},
+      classifySelectedChip: null,
+      classifyPlacements: {},
+      orderSlots: [],
+      clozeSelectedBlank: 1,
+      clozeValues: {}
+    };
+
+    /* ========================================================================
+       4. SYNTHESIZED SOUND ENGINE (TONE.JS — SAFE WITH GRACEFUL FALLBACK)
+       ======================================================================== */
+    function playSound(type) {
+      if (!appState.soundEnabled || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context.state !== 'running') {
+          Tone.start();
+        }
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+        }).toDestination();
+        synth.volume.value = -10;
+
+        const now = Tone.now();
+        if (type === 'tap') {
+          synth.triggerAttackRelease('C5', '32n', now);
+        } else if (type === 'success') {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+          synth.triggerAttackRelease('C6', '8n', now + 0.14);
+        } else if (type === 'error') {
+          synth.triggerAttackRelease(['E4', 'Eb4'], '8n', now);
+        } else if (type === 'finish') {
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.12);
+          synth.triggerAttackRelease('G5', '16n', now + 0.24);
+          synth.triggerAttackRelease(['C6', 'E6'], '4n', now + 0.36);
+        }
+      } catch (err) {
+        // Silently ignore audio errors on restricted mobile browsers
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = appState.soundEnabled ? '🔊' : '🔇';
+    }
+
+    /* ========================================================================
+       5. NAVIGATION & LOGIN LOGIC
+       ======================================================================== */
+    function selectClass(className) {
+      playSound('tap');
+      appState.studentClass = className;
+      document.querySelectorAll('.class-btn').forEach(btn => {
+        if (btn.dataset.class === className) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50', 'text-slate-700');
+          btn.classList.add('border-dzGreen', 'bg-dzGreen', 'text-white', 'scale-105', 'shadow-md');
+        } else {
+          btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700');
+          btn.classList.remove('border-dzGreen', 'bg-dzGreen', 'text-white', 'scale-105', 'shadow-md');
+        }
+      });
+      document.getElementById('loginErrorBox').classList.add('hidden');
+    }
+
+    function startRevision() {
+      const nameInput = document.getElementById('studentNameInput').value.trim();
+      const errBox = document.getElementById('loginErrorBox');
+      const errText = document.getElementById('loginErrorText');
+
+      if (!nameInput || nameInput.length < 3) {
+        errText.textContent = 'Merci de saisir ton Nom et ton Prénom (au moins 3 lettres).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!appState.studentClass) {
+        errText.textContent = 'Merci de sélectionner ta classe (4AM1, 4AM2, 4AM3 ou 4AM4).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      appState.studentName = nameInput;
+      initQuizSession();
+    }
+
+    function initQuizSession() {
+      playSound('tap');
+      appState.currentQuestionIdx = 0;
+      appState.score = 0;
+      appState.stageScores = [0, 0, 0, 0, 0];
+      appState.answersHistory = [];
+      appState.isValidated = false;
+
+      document.getElementById('activeStudentName').textContent = appState.studentName;
+      document.getElementById('activeStudentClass').textContent = appState.studentClass;
+      document.getElementById('studentAvatarInitial').textContent = appState.studentName.charAt(0).toUpperCase();
+
+      switchView('viewQuiz');
+      document.getElementById('quizProgressHeader').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function restartQuizSameStudent() {
+      initQuizSession();
+    }
+
+    function switchView(viewId) {
+      ['viewHome', 'viewQuiz', 'viewResults', 'viewTeacher'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      if (viewId !== 'viewQuiz') {
+        document.getElementById('quizProgressHeader').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      switchView('viewHome');
+    }
+
+    function confirmReturnHome() {
+      const quizVisible = !document.getElementById('viewQuiz').classList.contains('hidden');
+      if (!quizVisible) {
+        goHome();
+        return;
+      }
+      openCustomConfirm(
+        'Quitter la révision en cours ?',
+        'Ta progression actuelle sera perdue si tu retournes à l’accueil maintenant.',
+        () => {
+          closeCustomConfirm();
+          goHome();
+        }
+      );
+    }
+
+    /* ========================================================================
+       6. QUESTION RENDERING ENGINE (6 INTERACTIVE MOBILE-FRIENDLY TYPES)
+       ======================================================================== */
+    function renderStageStepper(activeStageId) {
+      const container = document.getElementById('stageStepperBar');
+      container.innerHTML = STAGES.map(st => {
+        const isCurrent = st.id === activeStageId;
+        const isDone = st.id < activeStageId;
+        let classes = 'bg-white/75 text-slate-600 border-white/60';
+        if (isCurrent) {
+          classes = `bg-gradient-to-r ${st.color} text-white border-white shadow-md scale-[1.02]`;
+        } else if (isDone) {
+          classes = 'bg-emerald-800/90 text-emerald-100 border-emerald-400/40';
+        }
+        return `
+          <div class="flex-shrink-0 px-3 py-1.5 rounded-2xl border text-xs font-bold flex items-center gap-1.5 transition ${classes}">
+            <span>${isDone ? '✓' : st.icon}</span>
+            <span>${st.name}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[appState.currentQuestionIdx];
+      const stage = STAGES[q.stage];
+      appState.isValidated = false;
+
+      // Reset per-question interactive buffers
+      appState.qcmSelected = null;
+      appState.tfSelections = {};
+      appState.matchSelectedLeft = null;
+      appState.matchPairs = {};
+      appState.classifySelectedChip = null;
+      appState.classifyPlacements = {};
+      appState.orderSlots = [];
+      appState.clozeSelectedBlank = 1;
+      appState.clozeValues = {};
+
+      // Update Header & Progress Bar
+      renderStageStepper(q.stage);
+      document.getElementById('stageBadgeText').textContent = `Étape ${q.stage + 1}/5 : ${stage.name}`;
+      document.getElementById('questionCounterText').textContent = `Question ${appState.currentQuestionIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById('liveScoreDisplay').textContent = appState.score.toFixed(2);
+      const pct = ((appState.currentQuestionIdx + 1) / QUESTIONS.length) * 100;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      // Update Card Metadata
+      const qTypeBadge = document.getElementById('qTypeBadge');
+      qTypeBadge.textContent = q.typeLabel;
+      qTypeBadge.className = `px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide ${stage.badgeBg}`;
+      document.getElementById('qPointsBadge').textContent = `+${q.points.toFixed(2)} pt`;
+
+      // Context Box
+      const ctxBox = document.getElementById('qContextBox');
+      if (q.contextText) {
+        ctxBox.innerHTML = `
+          <div class="font-bold text-amber-900 text-xs mb-1">${q.contextTitle || 'Extrait support :'}</div>
+          <p class="italic text-slate-800">${q.contextText}</p>
+        `;
+        ctxBox.classList.remove('hidden');
+      } else {
+        ctxBox.classList.add('hidden');
+      }
+
+      document.getElementById('qPromptText').textContent = q.prompt;
+
+      // Hide feedback & warning boxes, reset action buttons
+      document.getElementById('qWarningBox').classList.add('hidden');
+      document.getElementById('qFeedbackBox').classList.add('hidden');
+      document.getElementById('resetAnswerBtn').classList.remove('hidden');
+      document.getElementById('validateBtn').classList.remove('hidden');
+      document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+      // Render specific interactive interface
+      const area = document.getElementById('qInteractiveArea');
+      area.innerHTML = '';
+
+      if (q.type === 'qcm') renderQCM(q, area);
+      else if (q.type === 'tf') renderTrueFalse(q, area);
+      else if (q.type === 'match') renderMatch(q, area);
+      else if (q.type === 'classify') renderClassify(q, area);
+      else if (q.type === 'order') renderOrder(q, area);
+      else if (q.type === 'cloze') renderCloze(q, area);
+    }
+
+    /* --- TYPE A: QCM (Single Choice) --- */
+    function renderQCM(q, container) {
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" onclick="selectQCMOption(${idx})" data-opt-idx="${idx}"
+          class="qcm-opt-btn w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50/60 transition flex items-start gap-3">
+          <span class="w-7 h-7 rounded-xl bg-white border border-slate-300 font-display font-bold text-xs flex items-center justify-center flex-shrink-0 text-slate-700 mt-0.5">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm font-semibold text-slate-800 leading-snug">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectQCMOption(idx) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      appState.qcmSelected = idx;
+      document.querySelectorAll('.qcm-opt-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50');
+          btn.classList.add('border-blue-600', 'bg-blue-50', 'ring-2', 'ring-blue-500/20');
+        } else {
+          btn.classList.add('border-slate-200', 'bg-slate-50');
+          btn.classList.remove('border-blue-600', 'bg-blue-50', 'ring-2', 'ring-blue-500/20');
+        }
+      });
+    }
+
+    /* --- TYPE B: TRUE / FALSE (Multi-statement toggle) --- */
+    function renderTrueFalse(q, container) {
+      container.innerHTML = q.statements.map((st, idx) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5" id="tfRow_${idx}">
+          <p class="text-xs sm:text-sm font-semibold text-slate-800">${idx + 1}. ${st.text}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectTF(${idx}, true)" id="tfBtn_${idx}_true"
+              class="py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs text-slate-700 transition">
+              ✓ Vrai
+            </button>
+            <button type="button" onclick="selectTF(${idx}, false)" id="tfBtn_${idx}_false"
+              class="py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs text-slate-700 transition">
+              ✕ Faux
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectTF(idx, val) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      appState.tfSelections[idx] = val;
+      const trueBtn = document.getElementById(`tfBtn_${idx}_true`);
+      const falseBtn = document.getElementById(`tfBtn_${idx}_false`);
+
+      trueBtn.className = val === true
+        ? 'py-2.5 rounded-xl border-2 border-dzGreen bg-dzGreen text-white font-extrabold text-xs shadow transition'
+        : 'py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs text-slate-700 transition';
+
+      falseBtn.className = val === false
+        ? 'py-2.5 rounded-xl border-2 border-dzRed bg-dzRed text-white font-extrabold text-xs shadow transition'
+        : 'py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs text-slate-700 transition';
+    }
+
+    /* --- TYPE C: MATCHING / ASSOCIATION (Mobile-friendly Tap-to-Pair) --- */
+    const PAIR_COLORS = [
+      { bg: 'bg-blue-100 border-blue-500 text-blue-900', badge: 'bg-blue-600 text-white' },
+      { bg: 'bg-emerald-100 border-emerald-500 text-emerald-900', badge: 'bg-emerald-600 text-white' },
+      { bg: 'bg-amber-100 border-amber-500 text-amber-900', badge: 'bg-amber-600 text-white' },
+      { bg: 'bg-purple-100 border-purple-500 text-purple-900', badge: 'bg-purple-600 text-white' }
+    ];
+
+    function renderMatch(q, container) {
+      // Shuffle right items once per render
+      if (!q._shuffledRight) {
+        q._shuffledRight = [...q.rightItems].sort(() => Math.random() - 0.5);
+      }
+
+      const leftKeys = q.leftItems.map(i => i.id);
+
+      let html = `
+        <p class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">
+          👆 Touche un élément à gauche, puis touche sa correspondance à droite pour les relier.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold uppercase text-slate-400">Éléments</div>
+      `;
+
+      q.leftItems.forEach((item, idx) => {
+        const pairedRightId = appState.matchPairs[item.id];
+        const isSelected = appState.matchSelectedLeft === item.id;
+        const colorStyle = PAIR_COLORS[idx % PAIR_COLORS.length];
+
+        let cardClass = 'border-slate-200 bg-slate-50 text-slate-800';
+        if (isSelected) cardClass = 'border-slate-900 bg-amber-50 ring-2 ring-amber-400';
+        else if (pairedRightId) cardClass = colorStyle.bg;
+
+        html += `
+          <button type="button" onclick="tapMatchLeft('${item.id}')"
+            class="w-full text-left p-3 rounded-2xl border-2 text-xs font-bold flex items-center justify-between gap-2 transition ${cardClass}">
+            <span>${item.text}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${pairedRightId ? colorStyle.badge : 'bg-slate-200 text-slate-600'}">
+              ${idx + 1}
+            </span>
+          </button>
+        `;
+      });
+
+      html += `</div><div class="space-y-2"><div class="text-[11px] font-extrabold uppercase text-slate-400">Correspondances</div>`;
+
+      q._shuffledRight.forEach(rItem => {
+        // Find if any left item is paired with this right item
+        const pairedLeftId = Object.keys(appState.matchPairs).find(k => appState.matchPairs[k] === rItem.id);
+        const leftIdx = pairedLeftId ? leftKeys.indexOf(pairedLeftId) : -1;
+        const colorStyle = leftIdx >= 0 ? PAIR_COLORS[leftIdx % PAIR_COLORS.length] : null;
+
+        let cardClass = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+        if (colorStyle) cardClass = colorStyle.bg;
+
+        html += `
+          <button type="button" onclick="tapMatchRight('${rItem.id}')"
+            class="w-full text-left p-3 rounded-2xl border-2 text-xs font-semibold flex items-center justify-between gap-2 transition ${cardClass}">
+            <span>${rItem.text}</span>
+            ${leftIdx >= 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${colorStyle.badge}">↔ ${leftIdx + 1}</span>` : ''}
+          </button>
+        `;
+      });
+
+      html += `</div></div>`;
+      container.innerHTML = html;
+    }
+
+    function tapMatchLeft(leftId) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      appState.matchSelectedLeft = (appState.matchSelectedLeft === leftId) ? null : leftId;
+      renderMatch(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    function tapMatchRight(rightId) {
+      if (appState.isValidated) return;
+      const q = QUESTIONS[appState.currentQuestionIdx];
+      // If right item is already paired and no left item is selected, unlink it
+      const existingLeft = Object.keys(appState.matchPairs).find(k => appState.matchPairs[k] === rightId);
+      if (!appState.matchSelectedLeft) {
+        if (existingLeft) {
+          playSound('tap');
+          delete appState.matchPairs[existingLeft];
+          renderMatch(q, document.getElementById('qInteractiveArea'));
+        }
+        return;
+      }
+      playSound('tap');
+      // Remove any previous link to this rightId
+      if (existingLeft) delete appState.matchPairs[existingLeft];
+      appState.matchPairs[appState.matchSelectedLeft] = rightId;
+      appState.matchSelectedLeft = null;
+      renderMatch(q, document.getElementById('qInteractiveArea'));
+    }
+
+    /* --- TYPE D: CLASSIFICATION INTO BUCKETS (Tap Chip -> Tap Bucket) --- */
+    function renderClassify(q, container) {
+      const unplacedChips = q.chips.filter(c => !appState.classifyPlacements[c.id]);
+
+      let html = `
+        <p class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">
+          👆 Touche une étiquette ci-dessous, puis touche la catégorie correspondante pour la classer.
+        </p>
+        <div class="p-3 rounded-2xl bg-slate-100/80 border border-dashed border-slate-300 min-h-[56px] flex flex-wrap gap-2">
+      `;
+
+      if (unplacedChips.length === 0) {
+        html += `<span class="text-xs text-slate-400 italic">Toutes les étiquettes sont classées !</span>`;
+      } else {
+        unplacedChips.forEach(chip => {
+          const isSelected = appState.classifySelectedChip === chip.id;
+          html += `
+            <button type="button" onclick="selectClassifyChip('${chip.id}')"
+              class="px-3 py-2 rounded-xl text-xs font-bold border-2 transition shadow-sm ${
+                isSelected
+                  ? 'border-slate-900 bg-amber-300 text-slate-950 scale-105'
+                  : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400'
+              }">
+              ${chip.text}
+            </button>
+          `;
+        });
+      }
+      html += `</div><div class="grid grid-cols-1 ${q.buckets.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2.5">`;
+
+      q.buckets.forEach(bucket => {
+        const placedInBucket = q.chips.filter(c => appState.classifyPlacements[c.id] === bucket.id);
+        html += `
+          <div onclick="tapClassifyBucket('${bucket.id}')"
+            class="p-3 rounded-2xl border-2 cursor-pointer transition min-h-[105px] flex flex-col ${bucket.color} ${
+              appState.classifySelectedChip ? 'ring-2 ring-amber-400/70' : ''
+            }">
+            <div class="text-xs font-extrabold pb-2 mb-2 border-b border-current/15 flex items-center justify-between">
+              <span>${bucket.label}</span>
+              <span class="text-[10px] opacity-75">(${placedInBucket.length})</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${placedInBucket.map(c => `
+                <button type="button" onclick="event.stopPropagation(); removeClassifyChip('${c.id}')"
+                  class="px-2.5 py-1.5 rounded-lg bg-white/95 text-slate-800 text-[11px] font-bold shadow-sm border border-black/10 flex items-center gap-1">
+                  <span>${c.text}</span>
+                  <span class="text-red-500 font-extrabold">×</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function selectClassifyChip(chipId) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      appState.classifySelectedChip = (appState.classifySelectedChip === chipId) ? null : chipId;
+      renderClassify(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    function tapClassifyBucket(bucketId) {
+      if (appState.isValidated || !appState.classifySelectedChip) return;
+      playSound('tap');
+      appState.classifyPlacements[appState.classifySelectedChip] = bucketId;
+      appState.classifySelectedChip = null;
+      renderClassify(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    function removeClassifyChip(chipId) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      delete appState.classifyPlacements[chipId];
+      renderClassify(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    /* --- TYPE E: ORDERING / CHRONOLOGY (Tap to add to sequence + Up/Down controls) --- */
+    function renderOrder(q, container) {
+      if (!q._shuffledItems) {
+        q._shuffledItems = q.items.map((text, idx) => ({ origIdx: idx, text })).sort(() => Math.random() - 0.5);
+      }
+
+      const remaining = q._shuffledItems.filter(item => !appState.orderSlots.some(s => s.origIdx === item.origIdx));
+
+      let html = `
+        <p class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">
+          👆 Touche les phrases dans l’ordre chronologique ou logique (1 → ${q.items.length}).
+        </p>
+        <div class="space-y-2">
+          <div class="text-[11px] font-extrabold uppercase text-dzGreen">Ton ordre (${appState.orderSlots.length}/${q.items.length}) :</div>
+      `;
+
+      for (let i = 0; i < q.items.length; i++) {
+        const slotItem = appState.orderSlots[i];
+        if (slotItem) {
+          html += `
+            <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-dzGreen flex items-center justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-dzGreen text-white font-display font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                  ${i + 1}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800">${slotItem.text}</span>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                ${i > 0 ? `<button type="button" onclick="moveOrderSlot(${i}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-bold">▲</button>` : ''}
+                ${i < appState.orderSlots.length - 1 ? `<button type="button" onclick="moveOrderSlot(${i}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-bold">▼</button>` : ''}
+                <button type="button" onclick="removeOrderSlot(${i})" class="w-7 h-7 rounded-lg bg-red-100 text-red-700 text-xs font-extrabold">×</button>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="p-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/60 flex items-center gap-2.5 text-slate-400">
+              <span class="w-6 h-6 rounded-lg bg-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center">${i + 1}</span>
+              <span class="text-xs italic">Étape ${i + 1} à sélectionner...</span>
+            </div>
+          `;
+        }
+      }
+
+      if (remaining.length > 0) {
+        html += `<div class="pt-2 space-y-2"><div class="text-[11px] font-extrabold uppercase text-slate-400">Propositions à ordonner :</div>`;
+        remaining.forEach(item => {
+          html += `
+            <button type="button" onclick="addOrderSlot(${item.origIdx})"
+              class="w-full text-left p-3 rounded-2xl bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 text-xs sm:text-sm font-semibold text-slate-800 shadow-sm transition">
+              + ${item.text}
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function addOrderSlot(origIdx) {
+      if (appState.isValidated) return;
+      const q = QUESTIONS[appState.currentQuestionIdx];
+      const item = q._shuffledItems.find(x => x.origIdx === origIdx);
+      if (item && appState.orderSlots.length < q.items.length) {
+        playSound('tap');
+        appState.orderSlots.push(item);
+        renderOrder(q, document.getElementById('qInteractiveArea'));
+      }
+    }
+
+    function moveOrderSlot(index, delta) {
+      if (appState.isValidated) return;
+      const target = index + delta;
+      if (target < 0 || target >= appState.orderSlots.length) return;
+      playSound('tap');
+      const temp = appState.orderSlots[index];
+      appState.orderSlots[index] = appState.orderSlots[target];
+      appState.orderSlots[target] = temp;
+      renderOrder(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    function removeOrderSlot(index) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      appState.orderSlots.splice(index, 1);
+      renderOrder(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    /* --- TYPE F: CLOZE / FILL-IN-THE-BLANKS PARAGRAPH (Tap Blank -> Tap Chip) --- */
+    function renderCloze(q, container) {
+      if (!q._shuffledBank) {
+        q._shuffledBank = q.bank.map((word, idx) => ({ bankIdx: idx, word })).sort(() => Math.random() - 0.5);
+      }
+
+      // Build interactive paragraph replacing [1], [2], ... with tappable pill slots
+      let renderedParagraph = q.template.replace(/\[(\d+)\]/g, (_, numStr) => {
+        const num = parseInt(numStr, 10);
+        const filled = appState.clozeValues[num];
+        const isActive = appState.clozeSelectedBlank === num;
+
+        if (filled) {
+          return `<button type="button" onclick="selectClozeBlank(${num}, true)"
+            class="inline-flex items-center gap-1 px-2.5 py-0.5 mx-0.5 my-0.5 rounded-lg bg-dzGreen text-white font-bold text-xs sm:text-sm shadow-sm">
+            <span>(${num}) ${filled.word}</span>
+            <span class="text-emerald-200 text-[10px]">×</span>
+          </button>`;
+        } else {
+          return `<button type="button" onclick="selectClozeBlank(${num}, false)"
+            class="inline-flex items-center justify-center min-w-[68px] px-2.5 py-0.5 mx-0.5 my-0.5 rounded-lg border-2 font-extrabold text-xs transition ${
+              isActive
+                ? 'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-400/50'
+                : 'border-dashed border-slate-400 bg-white text-slate-500'
+            }">
+            [ ${num} ]
+          </button>`;
+        }
+      });
+
+      const usedBankIndices = Object.values(appState.clozeValues).map(v => v.bankIdx);
+
+      let html = `
+        <p class="text-[11px] font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-xl">
+          👆 Touche un vide numéroté, puis touche le mot ou l’expression qui convient dans la boîte à mots.
+        </p>
+        <div class="parchment-box rounded-2xl p-4 text-sm sm:text-base leading-loose text-slate-900 font-medium">
+          ${renderedParagraph}
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200">
+          <div class="text-[11px] font-extrabold uppercase text-slate-500 mb-2">Boîte à mots :</div>
+          <div class="flex flex-wrap gap-2">
+      `;
+
+      q._shuffledBank.forEach(item => {
+        const isUsed = usedBankIndices.includes(item.bankIdx);
+        html += `
+          <button type="button" ${isUsed ? 'disabled' : ''} onclick="pickClozeWord(${item.bankIdx})"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${
+              isUsed
+                ? 'border-slate-200 bg-slate-200/60 text-slate-400 line-through cursor-not-allowed'
+                : 'border-slate-300 bg-white hover:border-dzGreen hover:bg-emerald-50 text-slate-800 shadow-sm'
+            }">
+            ${item.word}
+          </button>
+        `;
+      });
+
+      html += `</div></div>`;
+      container.innerHTML = html;
+    }
+
+    function selectClozeBlank(blankNum, clearIfFilled) {
+      if (appState.isValidated) return;
+      playSound('tap');
+      if (clearIfFilled && appState.clozeValues[blankNum]) {
+        delete appState.clozeValues[blankNum];
+      }
+      appState.clozeSelectedBlank = blankNum;
+      renderCloze(QUESTIONS[appState.currentQuestionIdx], document.getElementById('qInteractiveArea'));
+    }
+
+    function pickClozeWord(bankIdx) {
+      if (appState.isValidated) return;
+      const q = QUESTIONS[appState.currentQuestionIdx];
+      const item = q._shuffledBank.find(x => x.bankIdx === bankIdx);
+      if (!item) return;
+
+      playSound('tap');
+      const targetBlank = appState.clozeSelectedBlank || 1;
+      appState.clozeValues[targetBlank] = item;
+
+      // Automatically advance cursor to next empty blank
+      const nextEmpty = q.blanks.find(b => !appState.clozeValues[b.id]);
+      if (nextEmpty) {
+        appState.clozeSelectedBlank = nextEmpty.id;
+      }
+      renderCloze(q, document.getElementById('qInteractiveArea'));
+    }
+
+    /* ========================================================================
+       7. RESET & VALIDATION LOGIC
+       ======================================================================== */
+    function resetCurrentQuestion() {
+      if (appState.isValidated) return;
+      playSound('tap');
+      renderQuestion();
+    }
+
+    function showWarning(msg) {
+      const box = document.getElementById('qWarningBox');
+      document.getElementById('qWarningText').textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function validateCurrentQuestion() {
+      if (appState.isValidated) return;
+      const q = QUESTIONS[appState.currentQuestionIdx];
+      document.getElementById('qWarningBox').classList.add('hidden');
+
+      let earnedRatio = 0; // 0 to 1
+
+      if (q.type === 'qcm') {
+        if (appState.qcmSelected === null) {
+          showWarning('Choisis une réponse (A, B, C ou D) avant de valider !');
+          return;
+        }
+        earnedRatio = (appState.qcmSelected === q.correctIndex) ? 1 : 0;
+        // Highlight correct and wrong options
+        document.querySelectorAll('.qcm-opt-btn').forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.correctIndex) {
+            btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-dzGreen bg-emerald-100 text-emerald-950 font-bold flex items-start gap-3';
+          } else if (idx === appState.qcmSelected) {
+            btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-dzRed bg-red-100 text-red-950 flex items-start gap-3';
+          }
+        });
+      }
+      else if (q.type === 'tf') {
+        if (Object.keys(appState.tfSelections).length < q.statements.length) {
+          showWarning('Réponds par Vrai ou Faux à toutes les affirmations !');
+          return;
+        }
+        let correctCount = 0;
+        q.statements.forEach((st, idx) => {
+          const userVal = appState.tfSelections[idx];
+          const row = document.getElementById(`tfRow_${idx}`);
+          if (userVal === st.answer) {
+            correctCount++;
+            row.classList.add('border-dzGreen', 'bg-emerald-50/70');
+          } else {
+            row.classList.add('border-dzRed', 'bg-red-50/70');
+          }
+        });
+        earnedRatio = correctCount / q.statements.length;
+      }
+      else if (q.type === 'match') {
+        if (Object.keys(appState.matchPairs).length < q.leftItems.length) {
+          showWarning('Relie tous les éléments de gauche à leur correspondance à droite !');
+          return;
+        }
+        let correctCount = 0;
+        q.leftItems.forEach(item => {
+          if (appState.matchPairs[item.id] === q.pairs[item.id]) {
+            correctCount++;
+          }
+        });
+        earnedRatio = correctCount / q.leftItems.length;
+      }
+      else if (q.type === 'classify') {
+        if (Object.keys(appState.classifyPlacements).length < q.chips.length) {
+          showWarning('Classe toutes les étiquettes dans les catégories avant de valider !');
+          return;
+        }
+        let correctCount = 0;
+        q.chips.forEach(chip => {
+          if (appState.classifyPlacements[chip.id] === chip.bucket) {
+            correctCount++;
+          }
+        });
+        earnedRatio = correctCount / q.chips.length;
+      }
+      else if (q.type === 'order') {
+        if (appState.orderSlots.length < q.items.length) {
+          showWarning('Place toutes les phrases dans l’ordre avant de valider !');
+          return;
+        }
+        let correctCount = 0;
+        appState.orderSlots.forEach((slot, idx) => {
+          if (slot.origIdx === idx) correctCount++;
+        });
+        earnedRatio = correctCount / q.items.length;
+      }
+      else if (q.type === 'cloze') {
+        if (Object.keys(appState.clozeValues).length < q.blanks.length) {
+          showWarning('Complète tous les vides du texte avant de valider !');
+          return;
+        }
+        let correctCount = 0;
+        q.blanks.forEach(blank => {
+          const picked = appState.clozeValues[blank.id];
+          if (picked && picked.word === blank.answer) {
+            correctCount++;
+          }
+        });
+        earnedRatio = correctCount / q.blanks.length;
+      }
+
+      // Compute points earned (rounded to 2 decimals)
+      const pointsEarned = Math.round(q.points * earnedRatio * 100) / 100;
+      appState.score = Math.round((appState.score + pointsEarned) * 100) / 100;
+      appState.stageScores[q.stage] = Math.round((appState.stageScores[q.stage] + pointsEarned) * 100) / 100;
+      appState.isValidated = true;
+
+      appState.answersHistory.push({
+        qId: q.id,
+        stage: q.stage,
+        earned: pointsEarned,
+        max: q.points
+      });
+
+      document.getElementById('liveScoreDisplay').textContent = appState.score.toFixed(2);
+
+      // Show pedagogical feedback box
+      const fbBox = document.getElementById('qFeedbackBox');
+      const fbIcon = document.getElementById('qFeedbackIcon');
+      const fbTitle = document.getElementById('qFeedbackTitle');
+      const fbExp = document.getElementById('qFeedbackExplanation');
+
+      if (earnedRatio === 1) {
+        playSound('success');
+        fbBox.className = 'mt-4 rounded-2xl p-4 border-2 border-dzGreen bg-emerald-50 text-emerald-950 animate-pop';
+        fbIcon.textContent = '🌟';
+        fbTitle.textContent = `Bravo ${appState.studentName} ! (+${pointsEarned.toFixed(2)} pt)`;
+      } else if (earnedRatio > 0) {
+        playSound('tap');
+        fbBox.className = 'mt-4 rounded-2xl p-4 border-2 border-amber-500 bg-amber-50 text-amber-950 animate-pop';
+        fbIcon.textContent = '👍';
+        fbTitle.textContent = `Presque ! Tu obtiens +${pointsEarned.toFixed(2)} / ${q.points.toFixed(2)} pt`;
+      } else {
+        playSound('error');
+        fbBox.className = 'mt-4 rounded-2xl p-4 border-2 border-dzRed bg-red-50 text-red-950 animate-pop';
+        fbIcon.textContent = '💡';
+        fbTitle.textContent = 'À retenir pour l’examen :';
+      }
+
+      // Build clear answer key if not 100% right
+      let extraCorrection = '';
+      if (earnedRatio < 1) {
+        if (q.type === 'order') {
+          extraCorrection = `<div class="mt-2 p-2.5 rounded-xl bg-white/80 text-xs font-semibold text-slate-800"><strong>Ordre correct :</strong><ol class="list-decimal pl-4 mt-1 space-y-0.5">${q.items.map(it => `<li>${it}</li>`).join('')}</ol></div>`;
+        } else if (q.type === 'cloze') {
+          const filledSolution = q.template.replace(/\[(\d+)\]/g, (_, n) => {
+            const b = q.blanks.find(x => x.id === parseInt(n, 10));
+            return `<strong class="text-dzGreen underline">${b ? b.answer : ''}</strong>`;
+          });
+          extraCorrection = `<div class="mt-2 p-2.5 rounded-xl bg-white/80 text-xs text-slate-800"><strong>Texte complété :</strong><p class="mt-1">${filledSolution}</p></div>`;
+        } else if (q.type === 'classify') {
+          extraCorrection = `<div class="mt-2 p-2.5 rounded-xl bg-white/80 text-xs text-slate-800"><strong>Correction :</strong> ${q.chips.map(c => `${c.text} → <em>${c.bucket}</em>`).join(' • ')}</div>`;
+        } else if (q.type === 'match') {
+          extraCorrection = `<div class="mt-2 p-2.5 rounded-xl bg-white/80 text-xs text-slate-800"><strong>Bonnes associations :</strong><ul class="list-disc pl-4 mt-1">${q.leftItems.map(l => {
+            const r = q.rightItems.find(x => x.id === q.pairs[l.id]);
+            return `<li><strong>${l.text}</strong> ↔ ${r ? r.text : ''}</li>`;
+          }).join('')}</ul></div>`;
+        }
+      }
+
+      fbExp.innerHTML = `${q.explanation}${extraCorrection}`;
+      fbBox.classList.remove('hidden');
+
+      // Swap action buttons
+      document.getElementById('resetAnswerBtn').classList.add('hidden');
+      document.getElementById('validateBtn').classList.add('hidden');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.textContent = (appState.currentQuestionIdx === QUESTIONS.length - 1)
+        ? 'Voir ma note finale /20 🏆'
+        : 'Question suivante →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function goToNextQuestion() {
+      if (appState.currentQuestionIdx < QUESTIONS.length - 1) {
+        playSound('tap');
+        appState.currentQuestionIdx++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishQuizAndShowResults();
+      }
+    }
+
+    /* ========================================================================
+       8. FINAL RESULTS, STORAGE & TEACHER SYNC CODE GENERATION
+       ======================================================================== */
+    function finishQuizAndShowResults() {
+      playSound('finish');
+      const finalScore = Math.min(20, Math.round(appState.score * 100) / 100);
+      const nowIso = new Date().toISOString();
+
+      // Calculate percentage per stage
+      const stagePcts = STAGES.map((st, idx) => {
+        const pct = Math.round((appState.stageScores[idx] / appState.stageMaxScores[idx]) * 100);
+        return Math.min(100, Math.max(0, pct));
+      });
+
+      const record = {
+        id: 'REC_' + Date.now(),
+        name: appState.studentName,
+        className: appState.studentClass,
+        score: finalScore,
+        stagePcts,
+        date: nowIso
+      };
+
+      saveStudentRecord(record);
+
+      // Populate Results Screen
+      document.getElementById('resStudentName').textContent = record.name;
+      document.getElementById('resStudentClass').textContent = record.className;
+      document.getElementById('resFinalScore').textContent = finalScore.toFixed(2);
+
+      const mentionEl = document.getElementById('resMentionBadge');
+      const msgEl = document.getElementById('resMotivationalMsg');
+
+      if (finalScore >= 17) {
+        mentionEl.className = 'inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-dzGreen font-extrabold text-sm';
+        mentionEl.textContent = '🏆 Excellent — Maîtrise remarquable !';
+        msgEl.textContent = 'Félicitations ! Tu honores la mémoire de nos martyrs par ton sérieux. Tu es parfaitement prêt(e) pour l’examen !';
+      } else if (finalScore >= 14) {
+        mentionEl.className = 'inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 font-extrabold text-sm';
+        mentionEl.textContent = '🌟 Très Bien — Solides acquis !';
+        msgEl.textContent = 'Très beau parcours ! Relis les quelques points corrigés dans la Fiche Mémoire pour viser le 20/20.';
+      } else if (finalScore >= 10) {
+        mentionEl.className = 'inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm';
+        mentionEl.textContent = '👍 Assez Bien — Continue tes efforts !';
+        msgEl.textContent = 'Tu as la moyenne ! Entraîne-toi encore une fois sur la PSR/PSC et les connecteurs d’énumération.';
+      } else {
+        mentionEl.className = 'inline-block px-4 py-1.5 rounded-full bg-red-100 text-dzRed font-extrabold text-sm';
+        mentionEl.textContent = '💪 À renforcer — Révise la Fiche Mémoire';
+        msgEl.textContent = 'Ne te décourage pas ! Ouvre le bouton « 📖 Rappel » en haut, relis les règles puis refais cet entraînement.';
+      }
+
+      // Render 5 Stage Bars
+      const breakdownEl = document.getElementById('resStageBreakdown');
+      breakdownEl.innerHTML = STAGES.map((st, idx) => {
+        const pct = stagePcts[idx];
+        return `
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span>${st.icon} ${st.name} <span class="text-slate-400 font-normal">(${st.subtitle})</span></span>
+              <span class="text-slate-800">${appState.stageScores[idx].toFixed(2)} / ${appState.stageMaxScores[idx].toFixed(2)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${st.color} rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Generate compact portable Sync Code for Teacher Dashboard
+      const syncCode = `GLR4AM|${encodeURIComponent(record.name)}|${record.className}|${record.score.toFixed(2)}|${stagePcts.join(',')}|${record.date.slice(0, 10)}`;
+      document.getElementById('studentSyncCodeBox').value = syncCode;
+      document.getElementById('copyCodeFeedback').classList.add('hidden');
+
+      switchView('viewResults');
+    }
+
+    function copyResultCode() {
+      const input = document.getElementById('studentSyncCodeBox');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyCodeFeedback').classList.remove('hidden');
+      } catch (e) {
+        // Fallback if copy command blocked
+      }
+    }
+
+    function shareWhatsApp() {
+      const score = document.getElementById('resFinalScore').textContent;
+      const code = document.getElementById('studentSyncCodeBox').value;
+      const message =
+        `🇩🇿 *Révision 4AM — Gloire à nos Martyrs*\n` +
+        `🏫 CEM Toumi Saci | Prof. Fadhel Bachar\n` +
+        `👤 Élève : *${appState.studentName}* (${appState.studentClass})\n` +
+        `🏆 Note obtenue : *${score} / 20*\n\n` +
+        `📲 Code Bilan Enseignant :\n${code}`;
+      const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ========================================================================
+       9. LOCAL STORAGE & TEACHER DASHBOARD (ESPACE ENSEIGNANT)
+       ======================================================================== */
+    function loadAllRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStudentRecord(record) {
+      const records = loadAllRecords();
+      records.unshift(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        // Storage quota fallback
+      }
+    }
+
+    function openTeacherPinModal() {
+      playSound('tap');
+      document.getElementById('teacherPinInput').value = '';
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      document.getElementById('teacherPinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacherPinInput').focus(), 100);
+    }
+
+    function closeTeacherPinModal() {
+      document.getElementById('teacherPinModal').classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const entered = document.getElementById('teacherPinInput').value.trim();
+      if (entered === TEACHER_PIN) {
+        playSound('success');
+        closeTeacherPinModal();
+        appState.teacherFilter = 'ALL';
+        renderTeacherDashboard();
+        switchView('viewTeacher');
+      } else {
+        playSound('error');
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    function filterTeacherClass(cls) {
+      playSound('tap');
+      appState.teacherFilter = cls;
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherDashboard() {
+      const allRecords = loadAllRecords();
+      const filtered = appState.teacherFilter === 'ALL'
+        ? allRecords
+        : allRecords.filter(r => r.className === appState.teacherFilter);
+
+      // Update Filter Buttons counts
+      const counts = {
+        ALL: allRecords.length,
+        '4AM1': allRecords.filter(r => r.className === '4AM1').length,
+        '4AM2': allRecords.filter(r => r.className === '4AM2').length,
+        '4AM3': allRecords.filter(r => r.className === '4AM3').length,
+        '4AM4': allRecords.filter(r => r.className === '4AM4').length
+      };
+
+      document.querySelectorAll('.t-filter-btn').forEach(btn => {
+        const f = btn.dataset.filter;
+        const label = f === 'ALL' ? 'Toutes' : f;
+        btn.textContent = `${label} (${counts[f]})`;
+        if (f === appState.teacherFilter) {
+          btn.className = 't-filter-btn px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold';
+        } else {
+          btn.className = 't-filter-btn px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold';
+        }
+      });
+
+      // Calculate KPIs on filtered list
+      const total = filtered.length;
+      const avg = total > 0 ? filtered.reduce((acc, r) => acc + Number(r.score), 0) / total : 0;
+      const max = total > 0 ? Math.max(...filtered.map(r => Number(r.score))) : 0;
+      const passed = filtered.filter(r => Number(r.score) >= 10).length;
+      const passRate = total > 0 ? Math.round((passed / total) * 100) : 0;
+
+      document.getElementById('kpiTotalVisits').textContent = total;
+      document.getElementById('kpiAvgScore').textContent = `${avg.toFixed(1)}/20`;
+      document.getElementById('kpiMaxScore').textContent = `${max.toFixed(1)}/20`;
+      document.getElementById('kpiPassRate').textContent = `${passRate}%`;
+
+      // Stage Mastery Averages
+      const stageStatsEl = document.getElementById('teacherStageStats');
+      stageStatsEl.innerHTML = STAGES.map((st, idx) => {
+        const stageAvg = total > 0
+          ? Math.round(filtered.reduce((acc, r) => acc + (r.stagePcts && r.stagePcts[idx] !== undefined ? r.stagePcts[idx] : 0), 0) / total)
+          : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-slate-300 mb-1">
+              <span>${st.icon} ${st.name} (${st.subtitle})</span>
+              <span class="font-bold text-white">${stageAvg}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${st.color} rounded-full" style="width: ${stageAvg}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Records List
+      const listEl = document.getElementById('teacherRecordsList');
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-slate-800/50 border border-dashed border-slate-700 text-center text-xs text-slate-400">
+            Aucun résultat enregistré pour cette sélection.<br/>
+            Les tentatives des élèves sur cet appareil ou importées par Code/CSV apparaîtront ici.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(rec => {
+        const dateStr = rec.date ? new Date(rec.date).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
+        const scoreNum = Number(rec.score);
+        const badgeColor = scoreNum >= 14 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : scoreNum >= 10 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-red-500/20 text-red-300 border-red-500/40';
+
+        return `
+          <div class="p-3 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-white truncate">${rec.name}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-700 text-amber-300 text-[10px] font-extrabold">${rec.className}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">
+                Date : ${dateStr} • Étapes : ${(rec.stagePcts || [0,0,0,0,0]).map(p => p + '%').join(' | ')}
+              </div>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl border font-display font-extrabold text-sm flex-shrink-0 ${badgeColor}">
+              ${scoreNum.toFixed(2)}/20
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleImportCodeArea() {
+      document.getElementById('importCodeDrawer').classList.toggle('hidden');
+      document.getElementById('importCodeStatus').classList.add('hidden');
+    }
+
+    function importStudentCode() {
+      const raw = document.getElementById('pasteStudentCodeInput').value.trim();
+      const statusEl = document.getElementById('importCodeStatus');
+      // Expected format: GLR4AM|EncodedName|Class|Score|p1,p2,p3,p4,p5|YYYY-MM-DD
+      const parts = raw.split('|');
+      if (parts.length < 5 || parts[0] !== 'GLR4AM') {
+        statusEl.textContent = '❌ Format de code invalide. Vérifiez le code envoyé par l’élève.';
+        statusEl.className = 'text-xs font-bold text-red-400';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      const record = {
+        id: 'IMP_' + Date.now(),
+        name: decodeURIComponent(parts[1]),
+        className: parts[2],
+        score: parseFloat(parts[3]) || 0,
+        stagePcts: parts[4].split(',').map(n => parseInt(n, 10) || 0),
+        date: parts[5] ? new Date(parts[5]).toISOString() : new Date().toISOString()
+      };
+
+      saveStudentRecord(record);
+      document.getElementById('pasteStudentCodeInput').value = '';
+      statusEl.textContent = `✅ Résultat de ${record.name} (${record.className} — ${record.score.toFixed(2)}/20) ajouté !`;
+      statusEl.className = 'text-xs font-bold text-emerald-400';
+      statusEl.classList.remove('hidden');
+      renderTeacherDashboard();
+    }
+
+    function exportCSV() {
+      const records = loadAllRecords();
+      // UTF-8 BOM for clean French accents in Excel
+      let csv = '\uFEFFNom_Eleve;Classe;Note_sur_20;Comprendre_%;Apprendre_%;Reflechir_%;Produire_%;Jouer_%;Date\n';
+      records.forEach(r => {
+        const sp = r.stagePcts || [0, 0, 0, 0, 0];
+        const d = r.date ? r.date.slice(0, 10) : '';
+        csv += `"${r.name.replace(/"/g, '""')}";"${r.className}";"${Number(r.score).toFixed(2)}";"${sp[0]}";"${sp[1]}";"${sp[2]}";"${sp[3]}";"${sp[4]}";"${d}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Resultats_4AM_ToumiSaci_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importCSVFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const lines = e.target.result.split(/\r?\n/).filter(l => l.trim().length > 0);
+        const existing = loadAllRecords();
+        let importedCount = 0;
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(';').map(c => c.replace(/^"|"$/g, '').trim());
+          if (cols.length >= 3 && cols[0]) {
+            existing.unshift({
+              id: 'CSV_' + Date.now() + '_' + i,
+              name: cols[0],
+              className: ['4AM1', '4AM2', '4AM3', '4AM4'].includes(cols[1]) ? cols[1] : '4AM1',
+              score: parseFloat(cols[2].replace(',', '.')) || 0,
+              stagePcts: [
+                parseInt(cols[3], 10) || 0,
+                parseInt(cols[4], 10) || 0,
+                parseInt(cols[5], 10) || 0,
+                parseInt(cols[6], 10) || 0,
+                parseInt(cols[7], 10) || 0
+              ],
+              date: cols[8] ? new Date(cols[8]).toISOString() : new Date().toISOString()
+            });
+            importedCount++;
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        renderTeacherDashboard();
+        event.target.value = '';
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function openConfirmClearModal() {
+      openCustomConfirm(
+        'Réinitialiser tous les résultats ?',
+        'Cette action supprimera définitivement toutes les notes enregistrées sur cet appareil. Pensez à exporter le fichier Excel (.CSV) avant.',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          closeCustomConfirm();
+          renderTeacherDashboard();
+        }
+      );
+    }
+
+    /* ========================================================================
+       10. MEMO MODAL & CUSTOM CONFIRMATION DIALOG HELPERS
+       ======================================================================== */
+    function openMemoModal() {
+      playSound('tap');
+      document.getElementById('memoModal').classList.remove('hidden');
+    }
+
+    function closeMemoModal() {
+      document.getElementById('memoModal').classList.add('hidden');
+    }
+
+    function switchMemoTab(tab) {
+      playSound('tap');
+      ['Textes', 'Grammaire', 'Vocabulaire'].forEach(t => {
+        const lower = t.toLowerCase();
+        const tabBtn = document.getElementById(`memoTab${t}`);
+        const contentDiv = document.getElementById(`memoContent${t}`);
+        if (lower === tab) {
+          tabBtn.className = 'memo-tab px-3 py-2 rounded-t-xl bg-white text-dzGreen font-extrabold text-xs border-t border-x border-slate-200';
+          contentDiv.classList.remove('hidden');
+        } else {
+          tabBtn.className = 'memo-tab px-3 py-2 rounded-t-xl text-slate-600 font-bold text-xs';
+          contentDiv.classList.add('hidden');
+        }
+      });
+    }
+
+    function openCustomConfirm(title, message, onConfirmCallback) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.onclick = onConfirmCallback;
+      document.getElementById('customConfirmModal').classList.remove('hidden');
+    }
+
+    function closeCustomConfirm() {
+      document.getElementById('customConfirmModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
